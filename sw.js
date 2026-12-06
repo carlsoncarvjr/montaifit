@@ -1,6 +1,6 @@
 // MontAI Fit: guarda uma cópia do app para abrir sem internet na academia.
 // Rede primeiro (sempre pega a versão nova quando há sinal); sem sinal, usa a cópia guardada.
-const CACHE = "montai-fit-20261205210417";
+const CACHE = "montai-fit-20261206133224";
 // A biblioteca do Firebase (vendor/) e a fonte Inter (fonts/) vêm junto com o site: já ficam guardadas na instalação.
 const VENDOR = ["app", "auth", "firestore", "functions"].map(f => `./vendor/firebase-${f}-compat.js`);
 const FONTES = [400, 500, 600, 700, 800].map(w => `./fonts/inter-latin-${w}-normal.woff2`);

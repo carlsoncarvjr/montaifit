@@ -1170,6 +1170,77 @@ window.EXA = (() => {
     elevfrontpol:{A:st([77,72,1]),B:st([112,33,1]),p:[["cab",50,112],["barH"]]},
     roscaw:{A:st([76,70,1]),B:st([84,30,1]),p:[["bb"]]},
     francesb:{A:{h:[75,92],t:-90,a:[64,44,1],l:[104,122,-1]},B:{h:[75,92],t:-90,a:[77,18,1],l:[104,122,-1]},p:[["r",58,92,34,5],["bb"]]},
+    // ---- lote importado (poses do open-exercise-figures, CC0; convertidas por ferramentas/importar-poses) ----
+    supdeclh:{A:{h:[95,95],t:170,a:[60,61,1],l:[128,92,-1]},B:{h:[95,95],t:170,a:[63,91,1],l:[128,92,-1]},p:[["db"]]},
+    flexincl:{A:{h:[75.2,81.9],t:-39,a:[111.9,97.1,1],l:[29.4,119,-1,95]},B:{h:[83.9,97.1],t:-20.7,a:[107.6,94.9,1],l:[28.7,117.9,-1,95]},p:[["r",99.5,96.3,31.8,4.4],["ln",102.7,100.4,102.7,122,3],["ln",128.1,100.4,128.1,122,3]]}, // 0493
+    pendlay:{A:{h:[55.1,77.2],t:-4,a:[91,113.7,1],l:[63.5,122,-1,5]},B:{h:[55.1,77.2],t:-4,a:[72.4,86.2,1],l:[63.5,122,-1,5]},p:[["bb"]]}, // 3017
+    militar:{A:{h:[74.6,67],t:-90,a:[85.4,30.8,1],l:[74.6,126,-1,5]},B:{h:[74.6,67],t:-90,a:[76.7,9,1],l:[74.6,126,-1,5]},p:[["bb"]]}, // 1456
+    elevfrontb:{arc:[58.5,31],A:{h:[58.5,67],t:-90,a:[66,73.3,1],l:[58.5,126,-1,5]},B:{h:[58.5,67],t:-90,a:[101.5,28.4,1],l:[58.5,126,-1,5]},p:[["bb"]]}, // 0041
+    remposterior:{A:{h:[56.2,68.5],t:-18,a:[91.1,96.4,1],l:[57.9,122,-1,5]},B:{h:[56.2,68.5],t:-18,a:[72.1,77,1],l:[57.9,122,-1,5]},p:[["bb"]]}, // 0076
+    spider:{A:{h:[68.1,68.4],t:-50,a:[91.9,79.8,1],l:[55.3,125.9,-1,30]},B:{h:[68.1,68.4],t:-50,a:[104.7,47.4,1],l:[55.3,125.9,-1,30]},p:[["ln",88.6,122,88.6,65.5,3],["ln",75.2,76.9,91.7,57.9,5],["bb"]]}, // 1628
+    francespe:{A:{h:[84.8,67],t:-90,a:[87.5,9,1],l:[84.8,126,-1,5]},B:{h:[84.8,67],t:-90,a:[72.5,26.6,1],l:[84.8,126,-1,5]},p:[["bb"]]}, // 0109
+    agachh:{A:{h:[81.1,67],t:-90,a:[81.1,74,1],l:[81.1,122,-1,5]},B:{h:[66.8,96.2],t:-58,a:[87.3,108.6,1],l:[81.1,122,-1,5]},p:[["db"]]}, // 0413
+    afundob:{A:{h:[50.5,69.9],t:-90,a:[43.9,32,-1],l:[50.5,122,-1,5],l2:[50.5,122,-1,5]},B:{h:[88.1,94.9],t:-88,a:[82.5,56,-1],l:[116.1,121.9,-1,5],l2:[59.6,115.8,-1,85]},p:[["bb"]]}, // 0054
+    zercher:{A:{h:[79.3,67],t:-90,a:[91.1,31.4,1],l:[79.3,122,-1,5]},B:{h:[67.2,95],t:-70,a:[92.8,63.3,1],l:[79.3,122,-1,5]},p:[["bb"]]}, // 0127
+    afundoest:{A:{h:[68.4,79],t:-89,a:[69.1,86,1],l:[93.7,122,-1,5],l2:[31.7,117.7,-1,50]},B:{h:[66.3,94.6],t:-88,a:[67.5,101.6,1],l:[93.7,122,-1,5],l2:[37.8,115.5,-1,85]},p:[]}, // 2368
+    terrah:{A:{h:[58.2,92.7],t:-29.2,a:[89.6,118.1,1],l:[74.3,122,-1,5]},B:{h:[74.3,67],t:-90,a:[74.3,74,1],l:[74.3,122,-1,5]},p:[["db"]]}, // 0300
+    stiffb:{A:{h:[58.9,67],t:-90,a:[58.9,74,1],l:[58.9,126,-1,5]},B:{h:[55,67.4],t:-2,a:[91,109.2,1],l:[59.2,126,-1,5]},p:[["bb"]]}, // 0116
+    pullthrough:{A:{h:[88.6,67],t:-90,a:[81.2,73.3,1],l:[88.6,122,-1,5]},B:{h:[82.8,69],t:-12,a:[106.9,103,1],l:[88.6,122,-1,5]},p:[["ln",28.3,122,28.3,48.3,3],["cab",31.5,115],["corda"]]}, // 0196
+    elevbarra:{nofloor:1,A:{h:[81.2,82.8],t:-94,a:[75.7,5,-1],l:[55.8,120.1,-1,90]},B:{h:[76.7,81.6],t:-102,a:[76.7,5.1,-1],l:[131.7,81.6,-1,-30]},p:[["ln",28.3,8,123.6,8,3]]}, // 0472
+    canivete:{larc:["l"],A:{h:[83.7,120.7],t:180,a:[17.3,90.3,-1],l:[142.7,122.1,-1,-30],ar:[27.6,27.6,-1]},B:{h:[83.7,120.7],t:235,a:[96,63.6,-1],l:[123.2,76.9,-1,-70],ar:[3.4,38.9,-1]},p:[]}, // 0507
+    deadbug:{arc:[64,120.7],A:{h:[100,120.7],t:180,a:[64,77.7,1],l:[127,92.7,-1,-30],a2:[64,77.7,1],l2:[127,92.7,-1,-30]},B:{h:[100,120.7],t:180,a:[21,119.2,1],l:[127,92.7,-1,-30],a2:[64,77.7,1],l2:[154.9,116.9,-1,-30]},p:[]}, // 0276
+    situp:{A:{h:[87.3,120.7],t:180,a:[51.4,110.6,1],l:[122.7,121.7,-1,5],ar:[-0.1,10.1,1]},B:{h:[87.3,120.7],t:235,a:[75,85.5,1],l:[122.7,121.7,-1,5],ar:[-0.1,10.1,1]},p:[]}, // 3679
+    burrinho:{A:{h:[49.7,62.8],t:-6,a:[101.1,78.7,1],l:[50.7,121.8,-1,-28]},B:{h:[52.8,49.9],t:-6,a:[99.5,82.4,1],l:[53.8,108.9,-1,55]},p:[["r",53.2,114.4,19.1,7.6],["r",88.7,78.8,21.6,43.2]]}, // 0284
+    supincsmith:{A:{h:[86.3,88.3],t:225,a:[73.6,26,1],l:[113.4,122,-1,5]},B:{h:[86.3,88.3],t:225,a:[77.3,57.9,1],l:[113.4,122,-1,5]},p:[["r",67,96.3,28.6,4.4],["ln",72.1,101,72.1,122,3],["ln",90.5,101,90.5,122,3],["ln",46.6,65.2,82.5,101.2,5],["ln",64.6,83.2,64.6,122,3],["ln",75.6,122,75.6,1.4,3],["bb"]]}, // 0757
+    supsmith:{A:{h:[95.1,87.7],t:180,a:[70.5,50.6,1],l:[122.1,122,-1,5]},B:{h:[95.1,87.7],t:180,a:[77.1,72.3,1],l:[122.1,122,-1,5]},p:[["r",37.9,96.3,76.2,4.4],["ln",43,101,43,122,3],["ln",109,101,109,122,3],["ln",73.5,122,73.5,1.4,3],["bb"]]}, // 0748
+    flexaberta:{A:{h:[82.4,101.2],t:-16.1,a:[112.1,129.9,1],l:[25.7,117.6,-1,95]},B:{h:[84.5,114.9],t:-1.7,a:[108.2,128.6,1],l:[25.5,116.6,-1,95]},p:[]}, // 1311
+    supneutro:{A:{h:[95.1,87.7],t:180,a:[63.2,49,1],l:[122.1,122,-1,5]},B:{h:[95.1,87.7],t:180,a:[77.1,72.3,1],l:[122.1,122,-1,5]},p:[["r",37.9,96.3,76.2,4.4],["ln",43,101,43,122,3],["ln",109,101,109,122,3],["db"]]}, // 0340
+    supincneutro:{A:{h:[86.3,88.3],t:225,a:[73.6,26,1],l:[113.4,122,-1,5]},B:{h:[86.3,88.3],t:225,a:[77.3,57.9,1],l:[113.4,122,-1,5]},p:[["r",67,96.3,28.6,4.4],["ln",72.1,101,72.1,122,3],["ln",90.5,101,90.5,122,3],["ln",46.6,65.2,82.5,101.2,5],["ln",64.6,83.2,64.6,122,3],["db"]]}, // 0324
+    supdeclsmith:{A:{h:[92.5,83.3],t:160,a:[65.5,57.2,1],l:[110.9,113.5,-1,30]},B:{h:[92.5,83.3],t:160,a:[71.2,76.3,1],l:[110.9,113.5,-1,30]},p:[["ln",48.8,111.7,114.4,87.8,5],["ln",81.6,99.8,81.6,122,3],["ln",67.1,122,67.1,1.4,3],["bb"]]}, // 0753
+    supaberto:{A:{h:[95.1,87.7],t:180,a:[63.2,49,1],l:[122.1,122,-1,5]},B:{h:[95.1,87.7],t:180,a:[77.1,72.3,1],l:[122.1,122,-1,5]},p:[["r",37.9,96.3,76.2,4.4],["ln",43,101,43,122,3],["ln",109,101,109,122,3],["bb"]]}, // 0122
+    rembaixaab:{A:{h:[43.5,96],t:-72,a:[93.6,63.1,1],l:[95.7,99.3,-1,-70]},B:{h:[43.5,96],t:-96,a:[48,79.1,1],l:[95.7,99.3,-1,-70]},p:[["r",14.9,104.5,44.4,4.4],["ln",20,109.3,20,122,3],["ln",54.3,109.3,54.3,122,3],["ln",99.8,103.7,106.5,83.2,5],["ln",99.8,103.7,99.8,122,3],["ln",145.1,122,145.1,7.1,3],["ln",122.9,73.7,145.1,73.7,3],["cab",122.9,73.7],["barH"]]}, // 0218
+    rembaixacorda:{A:{h:[43.5,96],t:-72,a:[93.6,63.1,1],l:[95.7,99.3,-1,-70]},B:{h:[43.5,96],t:-96,a:[48,79.1,1],l:[95.7,99.3,-1,-70]},p:[["r",14.9,104.5,44.4,4.4],["ln",20,109.3,20,122,3],["ln",54.3,109.3,54.3,122,3],["ln",99.8,103.7,106.5,83.2,5],["ln",99.8,103.7,99.8,122,3],["ln",145.1,122,145.1,7.1,3],["ln",122.9,73.7,145.1,73.7,3],["cab",122.9,73.7],["corda"]]}, // 1323
+    reminc:{A:{h:[62.6,66.8],t:-45,a:[88.1,80.3,1],l:[58.4,125.3,-1,5]},B:{h:[62.6,66.8],t:-45,a:[76.5,67.6,1],l:[58.4,125.3,-1,5]},p:[["ln",65.6,80.3,101.6,44.3,5],["ln",83.6,62.3,83.6,122,3],["db"]]}, // 0327
+    remsmith:{A:{h:[56.2,69.3],t:-18,a:[90.5,97.2,1],l:[60.2,122,-1,5]},B:{h:[56.2,69.3],t:-18,a:[92.7,75.5,1],l:[60.2,122,-1,5]},p:[["ln",87.7,122,87.7,7.7,3],["bb"]]}, // 1359
+    puxneutra:{A:{h:[67.5,90.9],t:-96,a:[66.4,16.2,1],l:[89.8,116.3,-1,5]},B:{h:[67.5,90.9],t:-108,a:[67.8,57,1],l:[89.8,116.3,-1,5]},p:[["r",46.8,99.5,34.9,4.4],["ln",51.9,104.2,51.9,122,3],["ln",76.7,104.2,76.7,122,3],["ln",84.6,82.6,96,82.6,5],["ln",113.2,122,113.2,-27.9,3],["ln",75.1,-27.9,113.2,-27.9,3],["cab",75.1,-24.7],["tri"]]}, // 0818
+    pulloverb:{arc:[69.5,89.6],A:{h:[105.5,89.6],t:180,a:[71,46.6,1],l:[133.4,119.1,-1,5]},B:{h:[105.5,89.6],t:180,a:[26.6,89.6,1],l:[133.4,119.1,-1,5]},p:[["r",48.4,96.3,76.2,4.4],["ln",53.5,101,53.5,122,3],["ln",119.5,101,119.5,122,3],["bb"]]}, // 0073
+    barrafech:{nofloor:1,A:{h:[79.8,82.8],t:-94,a:[80,9,1],l:[71.4,122,-1,60]},B:{h:[74.8,52.1],t:-102,a:[80,9,1],l:[67.5,105.4,-1,60]},p:[["ln",32.4,8,127.6,8,3]]}, // 1327
+    desenvsmith:{A:{h:[76.3,94.7],t:-90,a:[83.1,20.3,1],l:[104.3,122,-1,5]},B:{h:[76.3,94.7],t:-90,a:[87.4,58,1],l:[104.3,122,-1,5]},p:[["r",55.7,102,34.9,4.4],["ln",60.8,106.8,60.8,122,3],["ln",85.5,106.8,85.5,122,3],["ln",62.9,97.9,64.4,56,5],["ln",63.6,76.9,63.6,122,3],["ln",84.6,122,84.6,1.4,3],["bb"]]}, // 0765
+    thruster:{A:{h:[61.1,96.6],t:-58,a:[98.9,63.3,1],l:[77.7,122,-1,5]},B:{h:[77.7,67],t:-90,a:[79.7,9,1],l:[77.7,122,-1,5]},p:[["bb"]]}, // 3305
+    yraise:{arc:[80.4,41.3],A:{h:[55,66.8],t:-45,a:[81.9,84.3,1],l:[50.8,125.3,-1,5]},B:{h:[55,66.8],t:-45,a:[109.2,9.3,1],l:[50.8,125.3,-1,5]},p:[["ln",58,80.3,93.9,44.3,5],["ln",75.9,62.3,75.9,122,3],["db"]]}, // 3541
+    elevfrontsent:{A:{h:[70.8,94.7],t:-90,a:[94.5,86.4,1],l:[98.8,122,-1,5]},B:{h:[70.8,94.7],t:-90,a:[109.8,56.7,1],l:[98.8,122,-1,5]},p:[["r",50.2,102,34.9,4.4],["ln",55.3,106.8,55.3,122,3],["ln",80.1,106.8,80.1,122,3],["db"]]}, // 0392
+    marteloinc:{A:{h:[84.9,94.7],t:-125,a:[63.5,104.2,1],l:[112.9,122,-1,5]},B:{h:[84.9,94.7],t:-125,a:[73,68.7,1],l:[112.9,122,-1,5]},p:[["r",53.1,102,44.4,4.4],["ln",58.2,106.8,58.2,122,3],["ln",92.5,106.8,92.5,122,3],["ln",81.7,109.6,47.1,60.1,5],["ln",64.4,84.9,64.4,122,3],["db"]]}, // 0320
+    spiderh:{A:{h:[78.1,71.8],t:-45,a:[104.2,85.4,1],l:[43,119.2,-1,70]},B:{h:[78.1,71.8],t:-45,a:[117,52.9,1],l:[43,119.2,-1,70]},p:[["ln",70.5,95.1,115.4,50.2,5],["ln",93,72.7,93,122,3],["db"]]}, // 0374
+    scottpolia:{A:{h:[54.6,94.7],t:-75,a:[87.6,90.5,-1],l:[82.6,122,-1,5]},B:{h:[54.6,94.7],t:-75,a:[83,55.7,1],l:[82.6,122,-1,5]},p:[["r",22.9,102,44.4,4.4],["ln",27.9,106.8,27.9,122,3],["ln",62.2,106.8,62.2,122,3],["ln",64.7,122,64.7,82.1,3],["ln",58.9,69.3,76.9,87.3,5],["ln",76.9,87.3,76.9,122,3],["ln",137.1,122,137.1,7.1,3],["ln",114.9,120.1,137.1,120.1,3],["cab",114.9,120.1],["barH"]]}, // 0195
+    roscafech:{A:{h:[77.3,67],t:-90,a:[80.6,69.8,1],l:[77.3,126,-1,5]},B:{h:[77.3,67],t:-93,a:[85.3,33.2,1],l:[77.3,126,-1,5]},p:[["bb"]]}, // 0446
+    roscaaberta:{A:{h:[77.3,67],t:-90,a:[80.6,69.8,1],l:[77.3,126,-1,5]},B:{h:[77.3,67],t:-93,a:[85.3,33.2,1],l:[77.3,126,-1,5]},p:[["bb"]]}, // 0113
+    martelosent:{A:{h:[81.9,94.7],t:-90,a:[91.9,96.2,1],l:[109.9,122,-1,5]},B:{h:[81.9,94.7],t:-92,a:[91.2,60.8,1],l:[109.9,122,-1,5]},p:[["r",50.1,102,44.4,4.4],["ln",55.2,106.8,55.2,122,3],["ln",89.5,106.8,89.5,122,3],["db"]]}, // 1678
+    pulleyinv:{A:{h:[46.7,67],t:-82,a:[64.6,36.8,1],l:[46.7,126,-1,5]},B:{h:[46.7,67],t:-82,a:[51.6,70.3,1],l:[46.7,126,-1,5]},p:[["ln",113.3,122,113.3,-12,3],["ln",75.2,-12,113.3,-12,3],["cab",75.2,-8.8],["barH"]]}, // 0207
+    supfechsmith:{A:{h:[94.6,89.6],t:180,a:[60,50.6,1],l:[122.5,119.1,-1,5]},B:{h:[94.6,89.6],t:180,a:[67.1,89.5,1],l:[122.5,119.1,-1,5]},p:[["r",37.5,96.3,76.2,4.4],["ln",42.6,101,42.6,122,3],["ln",108.6,101,108.6,122,3],["ln",58.4,122,58.4,1.4,3],["bb"]]}, // 0751
+    coicepoliatri:{A:{h:[41.1,69.3],t:-25,a:[64.3,87.5,1],l:[42.7,122,-1,5],a2:[82.6,96.1,1]},B:{h:[41.1,69.3],t:-25,a:[44.7,80.2,1],l:[42.7,122,-1,5],a2:[82.6,96.1,1]},p:[["ln",118.9,122,118.9,7.1,3],["ln",96.7,118.2,118.9,118.2,3],["cab",96.7,118.2],["pegador"]]}, // 0860
+    supjm:{A:{h:[94.6,89.6],t:180,a:[60,50.6,1],l:[122.5,119.1,-1,5]},B:{h:[94.6,89.6],t:180,a:[67.9,80,1],l:[122.5,119.1,-1,5]},p:[["r",37.5,96.3,76.2,4.4],["ln",42.6,101,42.6,122,3],["ln",108.6,101,108.6,122,3],["bb"]]}, // 0052
+    flexfech:{A:{h:[82.3,97],t:-16.5,a:[116.8,125.8,1],l:[25.8,113.8,-1,78.5]},B:{h:[84.5,108],t:-6,a:[116.8,125.8,1],l:[25.8,114.2,-1,89]},p:[]}, // 0259
+    testainc:{A:{h:[85.4,92.8],t:228,a:[57.9,27.2,1],l:[113.3,122,-1,5]},B:{h:[85.4,92.8],t:228,a:[47.7,62.9,1],l:[113.3,122,-1,5]},p:[["ln",46.7,67.8,80.7,105.6,5],["ln",63.7,86.7,63.7,122,3],["r",74.6,100.1,31.8,4.4],["ln",79.7,104.9,79.7,122,3],["ln",101.3,104.9,101.3,122,3],["db"]]}, // 0330
+    hackbarra:{A:{h:[84.4,67],t:-90,a:[75.4,73.1,1],l:[84.4,122,-1,5]},B:{h:[72.3,95],t:-72,a:[79.7,103.6,1],l:[84.4,122,-1,5]},p:[["bb"]]}, // 0046
+    boxsquat:{A:{h:[89.3,67],t:-85,a:[85.9,29.2,-1],l:[89.3,122,-1,5]},B:{h:[74.9,96.2],t:-52,a:[90.2,62.8,-1],l:[89.3,122,-1,5]},p:[["r",54.3,103.9,31.8,4.4],["ln",59.4,108.7,59.4,122,3],["ln",81,108.7,81,122,3],["bb"]]}, // 0026
+    agachjunto:{A:{h:[77.7,67],t:-85,a:[74.3,29.2,-1],l:[77.7,122,-1,5]},B:{h:[65.7,95],t:-55,a:[79.5,61.1,-1],l:[77.7,122,-1,5]},p:[["bb"]]}, // 0063
+    bulgarosmith:{A:{h:[91.3,75.8],t:-89,a:[85.4,37.8,-1],l:[118.1,122,-1,5],l2:[70.8,95.1,-1,165]},B:{h:[98.9,91.5],t:-82,a:[97,52.8,-1],l:[118.1,122,-1,5],l2:[74.8,109.3,-1,165]},p:[["r",41.9,99.5,31.8,4.4],["ln",47,104.2,47,122,3],["ln",68.6,104.2,68.6,122,3],["ln",84.4,122,84.4,1.4,3],["bb"]]}, // 0768
+    subidab:{A:{h:[63,84.9],t:-82,a:[61.5,47.3,-1],l:[80.7,112.5,-1,5],l2:[58.4,122,-1,5]},B:{h:[80.7,57.5],t:-90,a:[74.2,19.5,-1],l:[80.7,112.5,-1,5],l2:[81.7,112.5,-1,5]},p:[["r",66.8,112.5,31.8,9.5],["bb"]]}, // 0114
+    rackpull:{A:{h:[60,74.7],t:-36.8,a:[88.8,96.2,1],l:[78.9,122,-1,5]},B:{h:[78.9,67],t:-90,a:[78.9,74,1],l:[78.9,122,-1,5]},p:[["r",82.7,99.1,7.6,22.9],["bb"]]}, // 0074
+    ghr:{A:{h:[81.3,88.3],t:0,a:[133.7,89.3,1],l:[26.3,88.3,-1,90]},B:{h:[53.3,60.3],t:-85,a:[72.9,25.4,1],l:[26.3,88.3,-1,90]},p:[["ln",42.1,96,64.4,96,5]]}, // 3193
+    pelvicabanco:{A:{h:[91.7,114.1],t:212.6,a:[94.3,122.3,1],l:[122.9,122,-1,5]},B:{h:[96.6,93.6],t:175.4,a:[103.1,103.9,1],l:[122.9,122,-1,5]},p:[["r",37.1,102.3,38.1,4.4],["ln",42.2,107.1,42.2,122,3],["ln",70.2,107.1,70.2,122,3]]}, // 3523
+    hiperrev:{larc:["l"],A:{h:[83.7,89.6],t:0,a:[131.3,125.9,-1],l:[39.6,124.5,-1,210]},B:{h:[83.7,89.6],t:0,a:[131.3,125.9,-1],l:[25.5,79.4,-1,100]},p:[["r",83.7,98.5,50.8,4.4],["ln",88.7,103.3,88.7,122,3],["ln",129.4,103.3,129.4,122,3]]}, // 1423
+    pontemarcha:{arc:[57.3,121],A:{h:[88.1,102.3],t:148.8,a:[99.6,113.5,1],l:[114.7,120.7,-1,5],l2:[114.7,120.7,-1,5]},B:{h:[88.1,102.3],t:148.8,a:[99.6,113.5,1],l:[114.7,120.7,-1,5],l2:[121,89.5,-1,-30]},p:[]}, // 3561
+    pantbarra:{A:{h:[88.7,68.7],t:-90,a:[67.4,25.8,-1],l:[88.7,126,-1,5]},B:{h:[92.6,61.7],t:-90,a:[71.3,18.8,-1],l:[92.6,120.7,-1,52]},p:[["bb"]]}, // 1372
+    pantsmith:{A:{h:[89.1,68.7],t:-90,a:[67.8,25.8,-1],l:[89.1,126,-1,5]},B:{h:[92.9,61.7],t:-90,a:[71.6,18.8,-1],l:[92.9,120.7,-1,52]},p:[["ln",67.1,122,67.1,1.4,3],["bb"]]}, // 0773
+    pantsenth:{A:{h:[69.8,92.2],t:-82,a:[99.3,84.6,1],l:[96.6,120.3,-1,-20]},B:{h:[69.8,92.2],t:-82,a:[97.5,70.5,1],l:[99.7,108.3,-1,50]},p:[["r",41.3,101,38.1,4.4],["ln",46.3,105.8,46.3,122,3],["ln",74.3,105.8,74.3,122,3],["r",99.7,114.4,19.1,7.6],["db"]]}, // 1379
+    abdpoliape:{A:{h:[97.5,67.2],t:-90,a:[89.1,18.8,1],l:[95.6,122,-1,5]},B:{h:[96.4,67.7],t:-35,a:[131.3,33.1,1],l:[95.6,122,-1,5]},p:[["ln",22.6,122,22.6,-15.2,3],["ln",60.7,-15.2,22.6,-15.2,3],["cab",60.7,-12],["corda"]]}, // 0226
+    elevpernbanco:{larc:["l"],arc:[42.5,89.6],A:{h:[78.5,89.6],t:180,a:[85.5,89.6,1],l:[135.5,104.9,-1,-15]},B:{h:[78.5,89.6],t:180,a:[85.5,89.6,1],l:[80.6,30.7,-1,242]},p:[["r",24.5,98.2,82.5,4.4],["ln",29.6,102.9,29.6,122,3],["ln",102,102.9,102,122,3]]}, // 0620
+    elevpernapoio:{larc:["l"],A:{h:[57.2,65.3],t:-90,a:[76.2,49.3,1],l:[57.2,124.3,-1,60]},B:{h:[57.2,65.3],t:-90,a:[76.2,49.3,1],l:[116.2,65.3,-1,-30]},p:[["ln",43.8,81.7,43.8,27.7,5],["ln",43.8,81.7,43.8,122,3],["ln",54.6,50.9,74.9,50.9,5]]}, // 2963
+    abdgrupado:{A:{h:[87.3,120.7],t:180,a:[38.9,129.1,1],l:[122.7,121.7,-1,5]},B:{h:[87.3,120.7],t:210,a:[41.2,103.8,1],l:[99.9,91.8,-1,-50]},p:[]}, // 0871
+    rollout:{A:{h:[29.4,98.4],t:-35.1,a:[58.8,120.7,1],l:[16.4,122,-1,160]},B:{h:[69.7,113.1],t:-20,a:[143.6,116.3,1],l:[16.4,122,-1,160]},p:[["bb"]]}, // 0084
+    elevpernsent:{larc:["l"],A:{h:[61.6,92.2],t:265,a:[63.1,99,1],l:[113.7,119.9,-1,-10]},B:{h:[61.6,92.2],t:262,a:[63.2,99,1],l:[120.6,92.2,-1,-30]},p:[["r",39.4,98.2,44.4,4.4],["ln",44.5,102.9,44.5,122,3],["ln",78.8,102.9,78.8,122,3]]}, // 0689
+    abdbanco:{A:{h:[69,92.2],t:245,a:[54.2,97.9,1],l:[122.8,103.6,-1,-20]},B:{h:[69,92.2],t:260,a:[54.2,94.8,1],l:[94.3,90.2,-1,20]},p:[["r",37.2,98.2,50.8,4.4],["ln",42.3,102.9,42.3,122,3],["ln",82.9,102.9,82.9,122,3]]}, // 0570
   };
   const CUES = {
     abddecl:["Prenda os pés no apoio do banco inclinado, mãos cruzadas no peito.","Suba o tronco enrolando a coluna, até ficar perto da vertical.","Desça devagar, sem deixar o tronco cair."],
@@ -1299,7 +1370,77 @@ window.EXA = (() => {
     arnold:["Sentado, halteres na frente do rosto, palmas viradas para você.","Empurre para cima girando as palmas para a frente.","Desça desfazendo o giro até a posição inicial."],
     elevfrontpol:["De costas para a polia baixa, barra entre as pernas.","Eleve os braços à frente até a altura dos ombros.","Desça devagar, sem balançar o tronco."],
     roscaw:["Em pé, segure a barra W na parte inclinada.","Suba dobrando os cotovelos, sem tirá-los do lugar.","Desça devagar até esticar."],
-    francesb:["Sentado, barra W acima da cabeça, braços esticados.","Desça a barra atrás da cabeça dobrando só os cotovelos.","Estenda de volta, cotovelos apontados para cima."]
+    francesb:["Sentado, barra W acima da cabeça, braços esticados.","Desça a barra atrás da cabeça dobrando só os cotovelos.","Estenda de volta, cotovelos apontados para cima."],
+    supdeclh:["Deite no banco declinado com os pés presos, um halter em cada mão acima do peito.", "Desça os halteres até a parte de baixo do peito, cotovelos a cerca de 45°.", "Empurre até estender os braços."],
+    flexincl:["Mãos no banco, um pouco mais abertas que os ombros, corpo reto.", "Desça o peito até perto da borda do banco.", "Empurre até estender os braços, sem deixar o quadril cair."],
+    pendlay:["Tronco paralelo ao chão, coluna reta, barra parada no chão.", "Puxe a barra com força até a parte de baixo do peito.", "Devolva a barra ao chão a cada repetição."],
+    militar:["Em pé, barra na frente dos ombros, pegada um pouco mais aberta que eles.", "Empurre a barra para cima até estender os braços, passando rente ao rosto.", "Desça devagar até a altura dos ombros, sem arquear a lombar."],
+    elevfrontb:["Em pé, barra à frente das coxas, pegada na largura dos ombros.", "Eleve a barra à frente, braços quase retos, até a altura dos ombros.", "Desça devagar, sem balançar o tronco."],
+    remposterior:["Tronco inclinado à frente, barra com pegada aberta, braços esticados.", "Puxe a barra para o alto do peito abrindo bem os cotovelos para os lados.", "Desça devagar, sentindo a parte de trás do ombro."],
+    spider:["Peito apoiado no banco inclinado, braços pendurados à frente.", "Dobre os cotovelos trazendo a barra até perto dos ombros, sem mover os braços.", "Desça devagar até esticar."],
+    francespe:["Em pé, barra acima da cabeça com os braços esticados.", "Desça a barra atrás da cabeça dobrando só os cotovelos.", "Estenda de volta, cotovelos apontados para cima."],
+    agachh:["Em pé, um halter em cada mão ao lado do corpo.", "Desça levando o quadril para trás até as coxas ficarem paralelas ao chão.", "Suba empurrando o chão, tronco firme."],
+    afundob:["Barra apoiada no alto das costas, pés na largura do quadril.", "Dê um passo à frente e desça até o joelho de trás quase tocar o chão.", "Empurre com a perna da frente e volte. Alterne as pernas."],
+    zercher:["Barra apoiada na dobra dos cotovelos, junto ao corpo.", "Desça como num agachamento, tronco o mais ereto possível.", "Suba empurrando o chão, sem deixar a barra se afastar do peito."],
+    afundoest:["Um pé à frente e outro atrás, base fixa.", "Desça na vertical até o joelho de trás quase tocar o chão.", "Suba empurrando com a perna da frente. Faça a série e troque de lado."],
+    terrah:["Halteres ao lado das canelas, coluna reta.", "Empurre o chão e estenda quadril e joelhos juntos até ficar em pé.", "Desça pelo mesmo caminho, halteres rentes às pernas."],
+    stiffb:["Em pé, barra à frente das coxas, joelhos quase retos.", "Incline o tronco levando o quadril para trás, barra rente às pernas.", "Suba contraindo glúteos e posteriores, coluna sempre reta."],
+    pullthrough:["De costas para a polia baixa, corda entre as pernas.", "Leve o quadril para trás deixando a corda passar entre as pernas.", "Estenda o quadril com força até ficar em pé, contraindo o glúteo."],
+    elevbarra:["Pendure-se na barra fixa com os braços esticados.", "Eleve as pernas à frente até a altura do quadril, sem balançar.", "Desça devagar."],
+    canivete:["Deitado, braços estendidos acima da cabeça e pernas esticadas.", "Suba tronco e pernas ao mesmo tempo, levando as mãos em direção aos pés.", "Desça devagar sem relaxar totalmente no chão."],
+    deadbug:["Deitado de costas, braços para cima e joelhos dobrados a 90°.", "Estenda um braço para trás e a perna do lado oposto, lombar colada no chão.", "Volte e repita do outro lado."],
+    situp:["Deitado, joelhos dobrados, pés no chão e mãos cruzadas no peito.", "Suba o tronco até ficar perto da vertical.", "Desça devagar, enrolando a coluna."],
+    burrinho:["Pontas dos pés num degrau, tronco inclinado e mãos apoiadas.", "Suba o mais alto possível na ponta dos pés.", "Desça devagar até alongar bem a panturrilha."],
+    supincsmith:["Banco inclinado a 30–45° sob a barra do smith.", "Desça a barra até a parte alta do peito, cotovelos a cerca de 45°.", "Empurre até estender os braços, sem tirar as costas do banco."],
+    supsmith:["Deite com a barra do smith alinhada à linha do mamilo.", "Destrave a barra e desça até tocar levemente o peito.", "Empurre até estender os braços e trave a barra ao terminar."],
+    flexaberta:["Mãos bem mais abertas que os ombros, corpo reto.", "Desça o peito até perto do chão, cotovelos abrindo para os lados.", "Empurre o chão até estender os braços."],
+    supneutro:["Deitado, halteres acima do peito com as palmas viradas uma para a outra.", "Desça os halteres ao lado do peito, cotovelos junto ao corpo.", "Empurre até estender os braços."],
+    supincneutro:["Banco inclinado, halteres acima do peito com as palmas viradas uma para a outra.", "Desça os halteres até a parte alta do peito, cotovelos junto ao corpo.", "Empurre até estender os braços."],
+    supdeclsmith:["Banco declinado sob o smith, pés presos no apoio.", "Desça a barra até a parte de baixo do peito.", "Empurre até estender os braços."],
+    supaberto:["Deitado, mãos bem mais abertas que a largura dos ombros.", "Desça a barra até o meio do peito, controlando a descida.", "Empurre até estender os braços, sem tirar o quadril do banco."],
+    rembaixaab:["Sentado, pés no apoio, barra longa com as mãos bem abertas.", "Puxe a barra até o alto do abdômen, abrindo os cotovelos para os lados.", "Volte devagar até esticar os braços, sem jogar o tronco."],
+    rembaixacorda:["Sentado, pés no apoio, corda nas mãos com as palmas viradas uma para a outra.", "Puxe a corda até o abdômen abrindo as pontas no final.", "Volte devagar até esticar os braços."],
+    reminc:["Deite de bruços no banco inclinado, halteres pendurados.", "Puxe os halteres até a lateral do tronco, cotovelos para trás.", "Desça devagar até esticar os braços, peito sempre no banco."],
+    remsmith:["Tronco inclinado à frente, coluna reta, barra do smith nas mãos.", "Puxe a barra em direção ao umbigo, cotovelos junto ao corpo.", "Desça devagar até esticar os braços."],
+    puxneutra:["Sentado com as coxas presas, pegador com as palmas viradas uma para a outra.", "Puxe até o alto do peito, cotovelos descendo junto ao corpo.", "Suba devagar até esticar os braços."],
+    pulloverb:["Deitado no banco, barra acima do peito com os braços quase retos.", "Leve a barra para trás da cabeça em arco, até sentir as costas alongarem.", "Volte pelo mesmo arco até acima do peito."],
+    barrafech:["Pendure-se na barra com as mãos próximas, palmas para você.", "Puxe até o queixo passar da barra, cotovelos junto ao corpo.", "Desça devagar até esticar os braços."],
+    desenvsmith:["Sentado no banco com encosto, barra do smith na altura do queixo.", "Empurre a barra para cima até estender os braços.", "Desça devagar até a altura do queixo."],
+    thruster:["Barra apoiada na frente dos ombros, pés na largura do quadril.", "Agache e, na subida, use o impulso das pernas para empurrar a barra acima da cabeça.", "Desça a barra de volta aos ombros e emende o próximo agachamento."],
+    yraise:["Deite de bruços no banco inclinado, halteres leves pendurados.", "Eleve os braços à frente e para fora, formando um Y com o corpo.", "Desça devagar sem balançar."],
+    elevfrontsent:["Sentado, halteres ao lado do corpo, coluna reta.", "Eleve os braços à frente até a altura dos ombros.", "Desça devagar, sem balançar o tronco."],
+    marteloinc:["Sentado no banco inclinado, braços pendurados, palmas viradas para o corpo.", "Dobre os cotovelos sem girar os punhos.", "Desça devagar até esticar bem os braços."],
+    spiderh:["Peito apoiado no banco inclinado, braços pendurados à frente.", "Dobre os cotovelos trazendo os halteres até perto dos ombros.", "Desça devagar até esticar."],
+    scottpolia:["Braços apoiados no banco Scott, de frente para a polia baixa.", "Dobre os cotovelos trazendo a barra até perto dos ombros.", "Desça devagar até quase estender."],
+    roscafech:["Em pé, barra com as mãos mais próximas que os ombros.", "Suba dobrando os cotovelos, sem tirá-los do lugar.", "Desça devagar até esticar."],
+    roscaaberta:["Em pé, barra com as mãos mais abertas que os ombros.", "Suba dobrando os cotovelos, sem balançar o tronco.", "Desça devagar até esticar."],
+    martelosent:["Sentado, halteres ao lado do corpo, palmas viradas para dentro.", "Suba os halteres dobrando os cotovelos, sem girar o punho.", "Desça devagar."],
+    pulleyinv:["De frente para a polia alta, barra com as palmas para cima.", "Estenda os cotovelos levando a barra até as coxas.", "Volte devagar até 90°, cotovelos colados ao corpo."],
+    supfechsmith:["Deitado sob o smith, mãos na largura dos ombros.", "Desça a barra até a parte de baixo do peito, cotovelos junto ao corpo.", "Empurre até estender os braços."],
+    coicepoliatri:["De frente para a polia baixa, tronco inclinado, braço colado ao corpo.", "Estenda o cotovelo levando a mão para trás.", "Volte devagar até 90°."],
+    supjm:["Deitado, barra acima do peito com pegada fechada.", "Desça a barra em direção ao queixo dobrando os cotovelos para a frente.", "Empurre de volta até estender os braços."],
+    flexfech:["Mãos na largura dos ombros, corpo reto.", "Desça o peito até perto do chão com os cotovelos raspando o corpo.", "Empurre o chão até estender os braços."],
+    testainc:["Sentado no banco inclinado, halteres acima da cabeça.", "Dobre só os cotovelos levando os halteres para trás da cabeça.", "Estenda de volta sem mover os ombros."],
+    hackbarra:["Barra atrás das pernas, braços esticados, pés na largura do quadril.", "Desça dobrando os joelhos, tronco o mais ereto possível.", "Suba empurrando o chão, barra rente às pernas."],
+    boxsquat:["Barra nas costas, banco logo atrás de você.", "Desça levando o quadril para trás até sentar de leve no banco.", "Suba empurrando o chão, sem relaxar em cima do banco."],
+    agachjunto:["Barra nas costas, pés próximos um do outro.", "Desça mantendo o tronco ereto, joelhos à frente.", "Suba empurrando o chão."],
+    bulgarosmith:["Barra do smith nas costas, peito do pé de trás apoiado no banco.", "Desça na vertical até a coxa da frente ficar paralela ao chão.", "Suba empurrando com a perna da frente. Faça a série e troque de lado."],
+    subidab:["Barra nas costas, um pé inteiro apoiado no caixote.", "Suba empurrando com a perna de cima, sem impulso da de baixo.", "Desça devagar e repita."],
+    rackpull:["Barra apoiada na altura dos joelhos, pés na largura do quadril.", "Estenda o quadril puxando a barra rente às coxas até ficar em pé.", "Desça a barra de volta ao apoio, coluna reta."],
+    ghr:["Joelhos apoiados na almofada, tornozelos presos.", "Desça o tronco à frente controlando com os posteriores.", "Volte dobrando os joelhos até o tronco ficar em pé."],
+    pelvicabanco:["Parte de cima das costas apoiada no banco, pés no chão na largura do quadril.", "Eleve o quadril empurrando os calcanhares até o tronco ficar reto.", "Segure 1 segundo em cima e desça devagar."],
+    hiperrev:["Deite de bruços no banco com o quadril na borda e as pernas para fora.", "Eleve as pernas esticadas até a linha do corpo, contraindo o glúteo.", "Desça devagar."],
+    pontemarcha:["Deitado, quadril elevado em posição de ponte.", "Tire um pé do chão trazendo o joelho em direção ao peito, sem deixar o quadril cair.", "Volte o pé ao chão e alterne as pernas."],
+    pantbarra:["Barra nas costas, pontas dos pés numa anilha ou degrau baixo.", "Suba o mais alto possível na ponta dos pés.", "Desça devagar até alongar a panturrilha."],
+    pantsmith:["Barra do smith nas costas, pontas dos pés num degrau.", "Suba o mais alto possível na ponta dos pés.", "Desça devagar até alongar a panturrilha."],
+    pantsenth:["Sentado, pontas dos pés num degrau, halter apoiado sobre os joelhos.", "Suba os calcanhares o mais alto possível.", "Desça devagar até alongar."],
+    abdpoliape:["De costas para a polia alta, corda segura junto à cabeça.", "Enrole o tronco para a frente e para baixo contraindo o abdômen.", "Volte devagar sem soltar a tensão."],
+    elevpernbanco:["Deitado no banco, mãos segurando a borda atrás da cabeça.", "Eleve as pernas esticadas até a vertical.", "Desça devagar sem encostar os pés no chão."],
+    elevpernapoio:["Antebraços nos apoios e costas no encosto, pernas penduradas.", "Eleve as pernas esticadas até a altura do quadril.", "Desça devagar, sem balançar."],
+    abdgrupado:["Deitado, joelhos dobrados no ar, mãos atrás da cabeça.", "Suba o tronco trazendo o peito em direção aos joelhos.", "Desça devagar."],
+    rollout:["Ajoelhado, mãos na barra com anilhas, braços esticados.", "Role a barra para a frente estendendo o corpo, abdômen firme.", "Volte puxando com o abdômen, sem arquear a lombar."],
+    elevpernsent:["Sentado na ponta do banco, mãos apoiadas atrás, tronco levemente inclinado.", "Eleve as pernas esticadas contraindo o abdômen.", "Desça devagar sem encostar os pés no chão."],
+    abdbanco:["Sentado na ponta do banco, mãos atrás, pernas estendidas.", "Traga os joelhos em direção ao peito, aproximando o tronco.", "Estenda as pernas de volta sem encostar no chão."]
   };
 
   const rad = d=>d*Math.PI/180, dir = d=>[Math.cos(rad(d)),Math.sin(rad(d))];
@@ -1453,7 +1594,7 @@ window.EXA = (() => {
     desenvh:[{k:"eqBancoVertF", fit:[80,34]}], desenvb:[["eqSupDes",0],{k:"eqBancoVertF", fit:[80,34]}],
     peck:[["eqPeck",-20],{k:"eqPeckBracos",hands:1,dx:-20,rest:[73,127],ry:76}], adutora:[["eqAdutora",-20],{k:"eqAdutoraApoios",knees:"in",dx:-20}], abdutora:[["eqAdutora",-20],{k:"eqAdutoraApoios",knees:"out",dx:-20}],
     agachfront:[RK_SQUAT], goodmorning:[RK_SQUAT], smith:[RK_SMITH],
-    cross:[["eqCrossover",-20.3]], agach:[["eqRackAg",0]], elevlatp:[["eqCrossover",-20.3]]
+    cross:[["eqCrossover",-20.3]], agach:[["eqRackAg",0]], elevlatp:[["eqCrossover",-20.3]], supdeclh:[["eqBancoDecl",0]]
   };
   (function loadRig(){
     const names = Object.keys(RIG.pieces); let n = 0;
@@ -1747,6 +1888,11 @@ window.EXA = (() => {
       const pv = spec.arc, a = spec.A.a, b = spec.B.a, ra = Math.hypot(a[0]-pv[0],a[1]-pv[1]), rb = Math.hypot(b[0]-pv[0],b[1]-pv[1]);
       const aa = Math.atan2(a[1]-pv[1],a[0]-pv[0]); let d = Math.atan2(b[1]-pv[1],b[0]-pv[0]) - aa; d = Math.atan2(Math.sin(d),Math.cos(d));
       const an = aa + d*k, r = ra + (rb-ra)*k; pose.a = [pv[0]+r*Math.cos(an), pv[1]+r*Math.sin(an), pose.a[2]]; }
+    if(spec.larc) for(const key of spec.larc){ // perna esticada que gira muito: o pé anda em arco em volta do quadril (não encolhe no meio)
+      const a = spec.A[key], b = spec.B[key], ha = spec.A.h, hb = spec.B.h; if(!a || !b || !pose[key]) continue;
+      const ra = Math.hypot(a[0]-ha[0],a[1]-ha[1]), rb = Math.hypot(b[0]-hb[0],b[1]-hb[1]), aa = Math.atan2(a[1]-ha[1],a[0]-ha[0]);
+      let d = Math.atan2(b[1]-hb[1],b[0]-hb[0]) - aa; d = Math.atan2(Math.sin(d),Math.cos(d));
+      const an = aa + d*k, r = ra + (rb-ra)*k, q = pose[key]; q[0] = pose.h[0]+r*Math.cos(an); q[1] = pose.h[1]+r*Math.sin(an); }
     if(spec.v!=="f" && !reduce.matches){ const t0 = ms + (+c.dataset.off||0); life(pose, c.dataset.ex, phase(t0-160), t0); }
     if(spec.v==="f") drawFront(x,pose,spec.p,c.dataset.ex); else drawSide(x,pose,spec.p,c.dataset.ex);
   }
@@ -1834,7 +1980,67 @@ const EX = [
   ["francesb","Tríceps francês com barra W","triceps","b",0],
   ["encolhb","Encolhimento com barra","trap","b",0],["encolhcostas","Encolhimento com barra por trás","trap","b",0],
   ["encolhpol","Encolhimento na polia","trap","g",0],["farmer","Caminhada do fazendeiro","trap","d",1],
-  ["remaltah","Remada alta com halteres","trap","d",1],["remaltapol","Remada alta na polia","trap","g",1]
+  ["remaltah","Remada alta com halteres","trap","d",1],["remaltapol","Remada alta na polia","trap","g",1],
+  ["supdeclh","Supino declinado com halteres","peito","d",1],["flexincl","Flexão inclinada (mãos no banco)","peito","c",1],
+  ["pendlay","Remada Pendlay","costas","b",1],["militar","Desenvolvimento militar em pé","ombros","b",1],
+  ["elevfrontb","Elevação frontal com barra","ombros","b",0],["remposterior","Remada aberta para deltoide posterior","ombros","b",0],
+  ["spider","Rosca spider com barra W","biceps","b",0],["francespe","Tríceps francês em pé com barra","triceps","b",0],
+  ["agachh","Agachamento com halteres","quad","d",1],["afundob","Afundo com barra","quad","b",1],
+  ["zercher","Agachamento Zercher","quad","b",1],["afundoest","Afundo estático (split squat)","quad","c",1],
+  ["terrah","Levantamento terra com halteres","post","d",1],["stiffb","Stiff com barra","post","b",1],
+  ["pullthrough","Pull through na polia","glut","g",1],["elevbarra","Elevação de pernas na barra fixa","core","c",0],
+  ["canivete","Abdominal canivete","core","c",0],["deadbug","Dead bug","core","c",0],
+  ["situp","Abdominal completo (sit-up)","core","c",0],["burrinho","Panturrilha burrinho","pant","c",0],
+  ["supincsmith","Supino inclinado no smith","peito","g",1],
+  ["supsmith","Supino reto no smith","peito","g",1],
+  ["flexaberta","Flexão com pegada aberta","peito","c",1],
+  ["supneutro","Supino reto com halteres pegada neutra","peito","d",1],
+  ["supincneutro","Supino inclinado com halteres pegada neutra","peito","d",1],
+  ["supdeclsmith","Supino declinado no smith","peito","g",1],
+  ["supaberto","Supino reto pegada aberta","peito","b",1],
+  ["rembaixaab","Remada baixa pegada aberta","costas","g",1],
+  ["rembaixacorda","Remada baixa com corda","costas","g",1],
+  ["reminc","Remada com apoio no banco inclinado","costas","d",1],
+  ["remsmith","Remada curvada no smith","costas","g",1],
+  ["puxneutra","Puxada com pegada neutra","costas","g",1],
+  ["pulloverb","Pullover com barra","costas","b",0],
+  ["barrafech","Barra fixa pegada fechada","costas","c",1],
+  ["desenvsmith","Desenvolvimento no smith","ombros","g",1],
+  ["thruster","Thruster com barra","ombros","b",1],
+  ["yraise","Elevação em Y no banco inclinado","ombros","d",0],
+  ["elevfrontsent","Elevação frontal sentado","ombros","d",0],
+  ["marteloinc","Rosca martelo no banco inclinado","biceps","d",0],
+  ["spiderh","Rosca spider com halteres","biceps","d",0],
+  ["scottpolia","Rosca Scott na polia","biceps","g",0],
+  ["roscafech","Rosca direta pegada fechada","biceps","b",0],
+  ["roscaaberta","Rosca direta pegada aberta","biceps","b",0],
+  ["martelosent","Rosca martelo sentado","biceps","d",0],
+  ["pulleyinv","Tríceps na polia pegada invertida","triceps","g",0],
+  ["supfechsmith","Supino fechado no smith","triceps","g",1],
+  ["coicepoliatri","Tríceps coice na polia","triceps","g",0],
+  ["supjm","Supino JM","triceps","b",1],
+  ["flexfech","Flexão pegada fechada","triceps","c",1],
+  ["testainc","Tríceps testa no banco inclinado","triceps","d",0],
+  ["hackbarra","Agachamento hack com barra","quad","b",1],
+  ["boxsquat","Agachamento no banco (box squat)","quad","b",1],
+  ["agachjunto","Agachamento com pés juntos","quad","b",1],
+  ["bulgarosmith","Agachamento búlgaro no smith","quad","g",1],
+  ["subidab","Subida no caixote com barra","glut","b",1],
+  ["rackpull","Levantamento terra parcial (rack pull)","post","b",1],
+  ["ghr","Glute-ham raise","post","c",0],
+  ["pelvicabanco","Elevação pélvica com costas no banco (peso corporal)","glut","c",1],
+  ["hiperrev","Hiperextensão reversa no banco","glut","c",0],
+  ["pontemarcha","Ponte de glúteo com marcha","glut","c",0],
+  ["pantbarra","Panturrilha em pé com barra","pant","b",0],
+  ["pantsmith","Panturrilha no smith","pant","g",0],
+  ["pantsenth","Panturrilha sentado com halter","pant","d",0],
+  ["abdpoliape","Abdominal em pé na polia","core","g",0],
+  ["elevpernbanco","Elevação de pernas no banco","core","c",0],
+  ["elevpernapoio","Elevação de pernas no apoio (cadeira do capitão)","core","c",0],
+  ["abdgrupado","Abdominal grupado (tuck crunch)","core","c",0],
+  ["rollout","Rollout com barra","core","b",0],
+  ["elevpernsent","Elevação de pernas sentado no banco","core","c",0],
+  ["abdbanco","Abdominal sentado no banco (pernas)","core","c",0]
 ].map(([id,name,g,eq,comp])=>({id,name,g,eq,comp:!!comp}));
 const BY = Object.fromEntries(EX.map(e=>[e.id,e]));
 const EQ_OK = {full:["b","d","g","c"], dumb:["d","c"], body:["c"]};
@@ -3762,7 +3968,7 @@ function rwEstado(){
   if(!p) return {ativo:false};
   const en = S.entries[p.ei], st = draft(en, p.si), ex = BY[en.id] || {};
   const prox = S.entries.findIndex((x,i)=>i!==p.ei && x.sets.some(y=>!y.done));
-  return {ativo:true, treino:rwNomeTreino(S), exercicio:ex.name||en.id, grupo:GROUPS[ex.g]||"",
+  return {ativo:true, treino:rwNomeTreino(S), inicio:Date.parse(S.started)||0, exercicio:ex.name||en.id, grupo:GROUPS[ex.g]||"",
     serie:p.si+1, series:en.sets.length, reps:String(entryReps(en)||""), kg:st.kg?String(st.kg):"",
     precisaCarga: ex.eq!=="c" && !toNum(st.kg),   // 1ª vez no exercício: a carga é digitada no iPhone
     fase:S.phase==="rest"?"descanso":"serie", descansoAte:S.phase==="rest"?(S.restUntil||0):0, descansoTotal:S.restTotal||0,
@@ -3814,6 +4020,22 @@ function wgHoje(){
   const diaLocal = iso=>{ const d = new Date(iso); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
   const feito = (state.history||[]).some(h=>h.date && diaLocal(h.date)===hoje);
   const out = {dia:hoje, titulo, sub, n, feito, andamento};
+  const nomeEx = id=>(BY[id]||{}).name||id;
+  if(andamento){
+    // Treino ao vivo: exercício e série atuais, quantas séries faltam, tempo de treino e descanso.
+    const p = pos(s), en = p && s.entries[p.ei];
+    const tot = s.entries.reduce((a,e)=>a+e.sets.length,0), fts = s.entries.reduce((a,e)=>a+e.sets.filter(x=>x.done).length,0);
+    const prox = p ? s.entries.findIndex((x,i)=>i!==p.ei && x.sets.some(y=>!y.done)) : -1;
+    Object.assign(out, {inicio:Date.parse(s.started)||0, seriesFeitas:fts, seriesTotal:tot,
+      feitos:s.entries.filter(x=>x.sets.every(y=>y.done)).length, total:s.entries.length,
+      exercicio:en?nomeEx(en.id):"", serie:p?p.si+1:0, series:en?en.sets.length:0,
+      descansoAte:s.phase==="rest"?(s.restUntil||0):0, proximo:prox>=0?nomeEx(s.entries[prox].id):"",
+      lista:s.entries.slice(0,8).map(e=>({nome:nomeEx(e.id), f:e.sets.filter(x=>x.done).length, t:e.sets.length}))});
+  } else {
+    // Treino do dia ainda não começado: a lista de exercícios para o widget grande.
+    const its = pick ? pick.items : sg ? (sg.itens||[]) : nd ? nd.items : [];
+    out.lista = its.slice(0,8).map(it=>({nome:nomeEx(it.id), f:0, t:+it.sets||0}));
+  }
   const D = REL.dados;
   if(D && D.dias && D.dias.length){
     const ult = k=>{ for(let i=D.dias.length-1;i>=0;i--){ const v=k(D.dias[i]); if(v!=null) return v; } return null; };
@@ -3991,16 +4213,16 @@ function renderDone(s, d){
 
 // Parte do músculo que cada exercício mais trabalha (para não repetir a mesma parte no treino)
 const PARTS = {
-  peito:{superior:["supinc","supincb","flexinc","cruciinc","crossbaixo"], "médio":["supreto","supretoh","chestm","peck","cruci","flex","pullover","flexjoel"], inferior:["supdecl","paralelas","cross"]},
-  costas:{largura:["puxada","puxadasup","barra","pulldown","puxadatri","pulldowncorda"], espessura:["remcurv","remcurvh","remuni","rembaixa","cavalinho","remmesa","remcurvsup"]},
-  ombros:{anterior:["desenvh","desenvb","elevfront","pike","arnold","elevfrontpol"], lateral:["elevlat","elevlatp","remalta"], posterior:["crucinv","facepull","ytw"]},
-  biceps:{"cabeça longa":["bayes","roscainc","roscadrag"], "cabeça curta":["scott","roscascotth","roscaconc"], "braquial (lateral do braço)":["martelo","roscacorda","roscainv"], "bíceps inteiro":["roscab","roscaalt","roscapolia","barrasup","roscaw"]},
-  triceps:{"cabeça longa":["frances","tricepsov","testa","testah","francesb"], "cabeça lateral":["pulley","pulleycorda","coice"], "cabeça medial":["pulleyuni"], "tríceps inteiro (multiarticular)":["supfechado","mergulho","flexdiam"]},
-  quad:{"agachamento (multiarticular)":["agach","goblet","agachpc","hack","legpress","bulgaro","afundo","passada","agachfront","smith","legpressuni","afundorev","agachsalto"], "isolado":["extensora","extuni","sissy","parede"]},
-  post:{"quadril (stiff/terra)":["terrarom","stiffh","terra","bancorom","stiffuni","goodmorning","terrasumo"], "joelho (flexora)":["flexora","cadflex","nordic","cadflexuni"]},
-  glut:{"extensão de quadril":["pelvica","ponte","subida","coicepolia","pontebarra","pelvicauni","coice4","swing"], "lateral (glúteo médio)":["abdutora"]},
-  core:{"superior":["crunch","abdpolia","abddecl"], "inferior":["elevpern","abdinfra"], "estabilidade":["prancha","escalador"]},
-  pant:{"em pé (gastrocnêmio)":["pantpe","pantuni","pantleg","panthalter"], "sentado (sóleo)":["pantsent"]},
+  peito:{superior:["supinc","supincb","flexinc","cruciinc","crossbaixo","supincsmith","supincneutro"], "médio":["supreto","supretoh","chestm","peck","cruci","flex","pullover","flexjoel","supsmith","flexaberta","supneutro","supaberto"], inferior:["supdecl","paralelas","cross","supdeclh","flexincl","supdeclsmith"]},
+  costas:{largura:["puxada","puxadasup","barra","pulldown","puxadatri","pulldowncorda","puxneutra","pulloverb","barrafech"], espessura:["remcurv","remcurvh","remuni","rembaixa","cavalinho","remmesa","remcurvsup","pendlay","rembaixaab","rembaixacorda","reminc","remsmith"]},
+  ombros:{anterior:["desenvh","desenvb","elevfront","pike","arnold","elevfrontpol","militar","elevfrontb","desenvsmith","thruster","elevfrontsent"], lateral:["elevlat","elevlatp","remalta"], posterior:["crucinv","facepull","ytw","remposterior","yraise"]},
+  biceps:{"cabeça longa":["bayes","roscainc","roscadrag","roscafech"], "cabeça curta":["scott","roscascotth","roscaconc","spider","spiderh","scottpolia","roscaaberta"], "braquial (lateral do braço)":["martelo","roscacorda","roscainv","marteloinc","martelosent"], "bíceps inteiro":["roscab","roscaalt","roscapolia","barrasup","roscaw"]},
+  triceps:{"cabeça longa":["frances","tricepsov","testa","testah","francesb","francespe","testainc"], "cabeça lateral":["pulley","pulleycorda","coice","coicepoliatri"], "cabeça medial":["pulleyuni","pulleyinv"], "tríceps inteiro (multiarticular)":["supfechado","mergulho","flexdiam","supfechsmith","supjm","flexfech"]},
+  quad:{"agachamento (multiarticular)":["agach","goblet","agachpc","hack","legpress","bulgaro","afundo","passada","agachfront","smith","legpressuni","afundorev","agachsalto","agachh","afundob","zercher","afundoest","hackbarra","boxsquat","agachjunto","bulgarosmith"], "isolado":["extensora","extuni","sissy","parede"]},
+  post:{"quadril (stiff/terra)":["terrarom","stiffh","terra","bancorom","stiffuni","goodmorning","terrasumo","terrah","stiffb","rackpull"], "joelho (flexora)":["flexora","cadflex","nordic","cadflexuni","ghr"]},
+  glut:{"extensão de quadril":["pelvica","ponte","subida","coicepolia","pontebarra","pelvicauni","coice4","swing","pullthrough","subidab","pelvicabanco","hiperrev","pontemarcha"], "lateral (glúteo médio)":["abdutora"]},
+  core:{"superior":["crunch","abdpolia","abddecl","canivete","situp","abdpoliape","abdgrupado"], "inferior":["elevpern","abdinfra","elevbarra","elevpernbanco","elevpernapoio","elevpernsent","abdbanco"], "estabilidade":["prancha","escalador","deadbug","rollout"]},
+  pant:{"em pé (gastrocnêmio)":["pantpe","pantuni","pantleg","panthalter","burrinho","pantbarra","pantsmith"], "sentado (sóleo)":["pantsent","pantsenth"]},
   trap:{"superior (encolhimento)":["encolh","encolhb","encolhcostas","encolhpol","farmer"], "médio (remada alta)":["remaltah","remaltapol"]},
   adut:{"adutores":["adutora","sumo","adupolia","afundolat","cossaco"]}
 };
@@ -4033,13 +4255,13 @@ function renderBuildTips(items){
 const avoided = ()=>new Set(state.cfg.avoid||[]);
 // famílias de movimento: dentro do mesmo músculo, as da mesma família aparecem primeiro
 const FAM = {};
-[["supreto","supretoh","supinc","supincb","supdecl","chestm","flex","flexinc","paralelas","flexjoel"],["cruci","cross","peck","pullover","cruciinc","crossbaixo"],
- ["rembaixa","remcurv","remcurvh","remuni","cavalinho","remmesa","remcurvsup"],["puxada","puxadasup","barra","barrasup","pulldown","puxadatri","pulldowncorda"],
- ["desenvh","desenvb","pike","arnold"],["elevlat","elevlatp","elevfront","remalta","elevfrontpol"],["crucinv","facepull","ytw"],
- ["roscab","roscaalt","martelo","scott","bayes","roscapolia","roscaconc","roscainc","roscainv","roscascotth","roscacorda","roscadrag","roscaw"],["pulley","pulleycorda","coice","pulleyuni"],["frances","testa","testah","tricepsov","francesb"],["mergulho","flexdiam","paralelas","supfechado"],
- ["agach","goblet","agachpc","hack","legpress","sumo","agachfront","smith","legpressuni","agachsalto","parede"],["bulgaro","afundo","passada","subida","afundorev"],["extensora","extuni","sissy"],
- ["terrarom","stiffh","terra","bancorom","stiffuni","goodmorning","terrasumo","swing"],
- ["flexora","cadflex","nordic","cadflexuni"],["pelvica","ponte","coicepolia","pontebarra","pelvicauni","coice4","swing"],["pantpe","pantsent","pantuni","pantleg","panthalter"],["adutora","adupolia"],["encolh","encolhb","encolhcostas","encolhpol","farmer"],["remaltah","remaltapol"],["sumo","afundolat","cossaco"],["prancha","escalador"],["crunch","abdpolia","abddecl"],["elevpern","abdinfra"]
+[["supreto","supretoh","supinc","supincb","supdecl","chestm","flex","flexinc","paralelas","flexjoel","supdeclh","flexincl","supincsmith","supsmith","flexaberta","supneutro","supincneutro","supdeclsmith","supaberto"],["cruci","cross","peck","pullover","cruciinc","crossbaixo"],
+ ["rembaixa","remcurv","remcurvh","remuni","cavalinho","remmesa","remcurvsup","pendlay","rembaixaab","rembaixacorda","reminc","remsmith"],["puxada","puxadasup","barra","barrasup","pulldown","puxadatri","pulldowncorda","puxneutra","pulloverb","barrafech"],
+ ["desenvh","desenvb","pike","arnold","militar","desenvsmith","thruster"],["elevlat","elevlatp","elevfront","remalta","elevfrontpol","elevfrontb","elevfrontsent"],["crucinv","facepull","ytw","remposterior","yraise"],
+ ["roscab","roscaalt","martelo","scott","bayes","roscapolia","roscaconc","roscainc","roscainv","roscascotth","roscacorda","roscadrag","roscaw","spider","marteloinc","spiderh","scottpolia","roscafech","roscaaberta","martelosent"],["pulley","pulleycorda","coice","pulleyuni","pulleyinv","coicepoliatri"],["frances","testa","testah","tricepsov","francesb","francespe","testainc"],["mergulho","flexdiam","paralelas","supfechado","supfechsmith","supjm","flexfech"],
+ ["agach","goblet","agachpc","hack","legpress","sumo","agachfront","smith","legpressuni","agachsalto","parede","agachh","zercher","hackbarra","boxsquat","agachjunto"],["bulgaro","afundo","passada","subida","afundorev","afundob","afundoest","bulgarosmith","subidab"],["extensora","extuni","sissy"],
+ ["terrarom","stiffh","terra","bancorom","stiffuni","goodmorning","terrasumo","swing","terrah","stiffb","pullthrough","rackpull"],
+ ["flexora","cadflex","nordic","cadflexuni","ghr"],["pelvica","ponte","coicepolia","pontebarra","pelvicauni","coice4","swing","pullthrough","pelvicabanco","hiperrev","pontemarcha"],["pantpe","pantsent","pantuni","pantleg","panthalter","burrinho","pantbarra","pantsmith","pantsenth"],["adutora","adupolia"],["encolh","encolhb","encolhcostas","encolhpol","farmer"],["remaltah","remaltapol"],["sumo","afundolat","cossaco"],["prancha","escalador","deadbug","rollout"],["crunch","abdpolia","abddecl","canivete","situp","abdpoliape","abdgrupado"],["elevpern","abdinfra","elevbarra","elevpernbanco","elevpernapoio","elevpernsent","abdbanco"]
 ].forEach((f,i)=>f.forEach(id=>{ (FAM[id] = FAM[id]||[]).push(i); }));
 const sameFam = (a,b)=>(FAM[a]||[]).some(i=>(FAM[b]||[]).includes(i));
 function similar(id, exclude=[], n=6){
