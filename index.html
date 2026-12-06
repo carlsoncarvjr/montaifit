@@ -5148,10 +5148,9 @@ async function syncWake(){
 document.addEventListener("visibilitychange", syncWake);
 
 // ---------- Conta: login e sincronização pelo Firebase (fora do claude.ai) ----------
-// A DEFINIR: URL pública da política antes de enviar à App Store
-const URL_PRIVACIDADE = "https://A-DEFINIR.montaifit/privacidade";
-// A DEFINIR: URL pública dos termos antes de enviar à App Store
-const URL_TERMOS = "https://A-DEFINIR.montaifit/termos";
+// Política e termos publicados no site (gerados por ferramentas/site/paginas-legais.py a partir de docs/)
+const URL_PRIVACIDADE = "https://carlsoncarvjr.github.io/montaifit/privacidade.html";
+const URL_TERMOS = "https://carlsoncarvjr.github.io/montaifit/termos.html";
 const linkExt = (url, txt)=>`<a href="${esc(url)}" target="_blank" rel="noopener">${txt}</a>`;
 // Estas chaves identificam o projeto e são públicas por natureza; quem protege os dados são as regras do banco
 // (cada pessoa só lê e grava o documento usuarios/<id dela>).
