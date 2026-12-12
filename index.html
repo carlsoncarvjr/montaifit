@@ -637,6 +637,30 @@ header.top{flex-wrap:nowrap}
 .hex{display:flex;align-items:center;gap:12px;padding-top:10px;border-top:1px solid var(--line)}
 .hex .thumb{width:84px;flex:0 0 84px;border-radius:10px;background:#181818}
 .hfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:6px}
+.hfiltro{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.hfiltro label{flex:1 1 140px;display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted)}
+.hfiltro select{background:var(--surface-2);border:none;border-radius:12px;padding:10px 12px}
+.hfiltro .linkbtn{padding:10px 4px}
+.hcal{background:var(--surface);border-radius:16px;padding:10px 12px 14px}
+.hcalnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.hcalnav b{font-size:1.05rem;font-weight:800}
+.hcalnav .linkbtn{min-width:44px;min-height:44px;display:grid;place-items:center;padding:0}
+.hcalnav .linkbtn:disabled{opacity:.3}
+.hcalnav svg{width:22px;height:22px}
+.hcgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.hcw{font-size:.72rem;color:var(--muted);padding-bottom:4px}
+.hcd{position:relative;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:.9rem;color:var(--muted);background:transparent;border:none;padding:0;font-variant-numeric:tabular-nums}
+.hcd.vazio{visibility:hidden}
+.hcd.hoje{box-shadow:inset 0 0 0 1.5px var(--muted);color:var(--fg)}
+.hcd.on{background:var(--accent);color:var(--accent-ink);font-weight:800}
+.hcd.outro{box-shadow:inset 0 0 0 1.5px var(--accent-soft);color:var(--fg);background:rgba(255,117,31,.08)}
+.hcd.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg)}
+.hcd i{position:absolute;top:-2px;right:-2px;min-width:16px;height:16px;border-radius:8px;background:var(--fg);color:var(--bg);font-size:.65rem;font-style:normal;font-weight:800;display:grid;place-items:center;padding:0 3px}
+.hresumo{margin:0;color:var(--muted);font-size:.9rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hresumo b{color:var(--fg)}
+.hresumo .linkbtn,.hist2 .empty .linkbtn{padding:0;min-height:0;font-size:.9rem;color:var(--accent)}
+.hfiltro select{min-width:0}
+.hex.hl b{color:var(--accent)}
 /* ---- Ícones de traço (no lugar de símbolos de texto) ---- */
 .ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
 .ic .f{fill:currentColor;stroke:none}
@@ -4316,19 +4340,75 @@ function groupSets(sets){
   for(const x of sets){ const k = `${x.kg||""}|${x.reps||""}`; const last = g[g.length-1]; if(last && last.k===k) last.n++; else g.push({k, n:1, kg:x.kg, reps:x.reps}); }
   return g.map(x=>`${x.n} × ${x.reps||"–"}${toNum(x.kg)?` · ${fmtKg(toNum(x.kg))} kg`:""}`).join("  +  ");
 }
+// Histórico em calendário: um mês por vez, dias treinados marcados; filtro por treino (nome do dia) e por exercício.
+// O mês mostrado é ui.hmes ("AAAA-MM"); sem ele, o mês do treino aberto ou o mês atual. ui.hdia escolhe um dia do mês.
+const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const hMatch = x=>(!ui.hft || (x.dayName||"")===ui.hft) && (!ui.hfe || (x.entries||[]).some(e=>e.id===ui.hfe && e.sets.length));
+const hFiltro = ()=>!!(ui.hft || ui.hfe);
+function hMesAtual(){
+  if(ui.hmes) return ui.hmes;
+  const o = ui.hopen!=null && state.history[ui.hopen];
+  return (o && o.date ? dayKey(o.date) : todayStr()).slice(0,7);
+}
+function hMesShift(m, d){ const [y,mo] = m.split("-").map(Number), x = new Date(y, mo-1+d, 1); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}`; }
+function renderHistCal(mes, porDia){
+  const [y,mo] = mes.split("-").map(Number), first = new Date(y, mo-1, 1), nDias = new Date(y, mo, 0).getDate();
+  const pad = (first.getDay()+6)%7, hoje = todayStr(), cells = [];
+  for(let i=0;i<pad;i++) cells.push(`<span class="hcd vazio"></span>`);
+  for(let d=1; d<=nDias; d++){
+    const k = `${mes}-${String(d).padStart(2,"0")}`, l = porDia[k]||[], ok = l.filter(z=>hMatch(z.x)).length;
+    const cls = ["hcd", ok?"on":l.length?"outro":"", k===hoje?"hoje":"", ui.hdia===k?"sel":""].filter(Boolean).join(" ");
+    const rot = `${d} de ${MESES[mo-1]}${ok?`, ${ok} treino${ok>1?"s":""}`:l.length?", treino fora do filtro":""}`;
+    cells.push(ok || l.length
+      ? `<button class="${cls}" data-act="hdia" data-k="${k}" aria-label="${rot}" aria-pressed="${ui.hdia===k}">${d}${ok>1?`<i>${ok}</i>`:""}</button>`
+      : `<span class="${cls}" aria-label="${rot}">${d}</span>`);
+  }
+  const agora = todayStr().slice(0,7);
+  return `<section class="hcal">
+    <div class="hcalnav"><button class="linkbtn" data-act="hmes" data-d="-1" aria-label="Mês anterior">${ICO.left}</button>
+      <b>${MESES[mo-1][0].toUpperCase()+MESES[mo-1].slice(1)} ${y}</b>
+      <button class="linkbtn" data-act="hmes" data-d="1" aria-label="Próximo mês" ${mes>=agora?"disabled":""}>${ICO.right}</button></div>
+    <div class="hcgrid" role="group" aria-label="Dias de ${MESES[mo-1]}">${["S","T","Q","Q","S","S","D"].map(w=>`<span class="hcw" aria-hidden="true">${w}</span>`).join("")}${cells.join("")}</div>
+  </section>`;
+}
+function renderHistFiltro(){
+  const nomes = [...new Set(state.history.map(x=>x.dayName).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+  const ids = [...new Set(state.history.flatMap(x=>(x.entries||[]).filter(e=>e.sets.length).map(e=>e.id)))]
+    .map(id=>[id, BY[id]?.name||id]).sort((a,b)=>a[1].localeCompare(b[1],"pt-BR"));
+  return `<div class="hfiltro">
+    <label><span>Treino</span><select data-hf="hft"><option value="">Todos</option>${nomes.map(n=>`<option value="${esc(n)}" ${ui.hft===n?"selected":""}>${esc(n)}</option>`).join("")}</select></label>
+    <label><span>Exercício</span><select data-hf="hfe"><option value="">Todos</option>${ids.map(([id,n])=>`<option value="${esc(id)}" ${ui.hfe===id?"selected":""}>${esc(n)}</option>`).join("")}</select></label>
+  </div>`;
+}
 function renderHistory(){
-  const h = state.history.map((x,i)=>({x,i})).reverse();
-  if(!h.length) return `<div class="empty">Os treinos que você salvar aparecem aqui, com data, cargas e repetições.</div>`;
+  if(!state.history.length) return `<div class="empty">Os treinos que você salvar aparecem aqui, com data, cargas e repetições.</div>`;
   const dShort = iso=>new Date(iso).toLocaleDateString("pt-BR",{day:"numeric",month:"short"});
-  const recs = histRecords();
-  return `<div class="hist2">${renderWeekCard()}${h.map(({x,i})=>{ const open = ui.hopen===i, rc = recs[i]||[], rid = new Set(rc.map(r=>r.id));
+  const recs = histRecords(), mes = hMesAtual(), porDia = {};
+  state.history.forEach((x,i)=>{ if(x && x.date) (porDia[dayKey(x.date)] = porDia[dayKey(x.date)]||[]).push({x,i}); });
+  const doMes = state.history.map((x,i)=>({x,i})).filter(({x})=>x && x.date && dayKey(x.date).slice(0,7)===mes).reverse();
+  const lista = (ui.hdia ? doMes.filter(({x})=>dayKey(x.date)===ui.hdia) : doMes).filter(({x})=>hMatch(x));
+  const nMes = doMes.filter(({x})=>hMatch(x)).length, nomeMes = MESES[+mes.slice(5)-1];
+  let resumo = ui.hdia
+    ? `<b>${new Date(ui.hdia+"T12:00").toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}</b> <button class="linkbtn" data-act="hdia" data-k="${ui.hdia}">Ver o mês todo</button>`
+    : (nMes ? `<b>${nMes} treino${nMes===1?"":"s"}</b> em ${nomeMes}${hFiltro()?" com este filtro":""}` : "") + (hFiltro()?` <button class="linkbtn" data-act="hflimpa">Limpar filtro</button>`:"");
+  let vazio = "";
+  if(!lista.length){
+    const ult = [...state.history].map((x,i)=>({x,i})).reverse().find(({x})=>x && x.date && hMatch(x));
+    vazio = `<div class="empty">${hFiltro()?"Nenhum treino com este filtro neste mês.":"Nenhum treino neste mês."}${ult?` <button class="linkbtn" data-act="hir" data-i="${ult.i}">Ir para o último, em ${dShort(ult.x.date)}</button>`:""}</div>`;
+  }
+  const exInfo = x=>{ if(!ui.hfe) return ""; const e = (x.entries||[]).find(z=>z.id===ui.hfe); return e && e.sets.length ? ` · ${esc(groupSets(e.sets))}` : ""; };
+  return `<div class="hist2">${renderWeekCard()}${renderHistFiltro()}${renderHistCal(mes, porDia)}${resumo?`<p class="hresumo">${resumo}</p>`:""}${vazio}${lista.map(({x,i})=>{ const open = ui.hopen===i, rc = recs[i]||[], rid = new Set(rc.map(r=>r.id));
     const vol = x.entries.reduce((a,e)=>a+e.sets.reduce((b,st)=>b+toNum(st.kg)*toNum(st.reps),0),0);
     return `<div class="hcard${open?" open":""}">
-      <button class="hhead" data-act="hopen" data-i="${i}" aria-expanded="${open}"><span class="mt"><b>${dShort(x.date)}${x.aval&&x.aval.nota?` <span class="hstars" aria-label="${x.aval.nota} de 5 estrelas">${"★".repeat(x.aval.nota)}</span>`:""}</b><small>${esc(x.dayName)}${x.dayType&&x.dayType!=="Personal"?" · "+esc(x.dayType):""}${rc.length?` · <span class="prtag">${rc.length} recorde${rc.length>1?"s":""}</span>`:""}</small></span><span class="chev" aria-hidden="true">${open?ICO.up:ICO.right}</span></button>
-      ${open?`<div class="hbody">${x.entries.filter(e=>e.sets.length).map(e=>`<div class="hex"><canvas class="anim thumb" data-ex="${e.id}" aria-hidden="true"></canvas><span class="mt"><b>${esc(BY[e.id]?.name||e.id)}</b><small>${esc(groupSets(e.sets))}</small>${rid.has(e.id)?`<span class="prtag">${ICO.record} Recorde</span>`:""}</span></div>`).join("")}
+      <button class="hhead" data-act="hopen" data-i="${i}" aria-expanded="${open}"><span class="mt"><b>${dShort(x.date)}${x.aval&&x.aval.nota?` <span class="hstars" aria-label="${x.aval.nota} de 5 estrelas">${"★".repeat(x.aval.nota)}</span>`:""}</b><small>${esc(x.dayName)}${x.dayType&&x.dayType!=="Personal"?" · "+esc(x.dayType):""}${exInfo(x)}${rc.length?` · <span class="prtag">${rc.length} recorde${rc.length>1?"s":""}</span>`:""}</small></span><span class="chev" aria-hidden="true">${open?ICO.up:ICO.right}</span></button>
+      ${open?`<div class="hbody">${x.entries.filter(e=>e.sets.length).map(e=>`<div class="hex${ui.hfe===e.id?" hl":""}"><canvas class="anim thumb" data-ex="${e.id}" aria-hidden="true"></canvas><span class="mt"><b>${esc(BY[e.id]?.name||e.id)}</b><small>${esc(groupSets(e.sets))}</small>${rid.has(e.id)?`<span class="prtag">${ICO.record} Recorde</span>`:""}</span></div>`).join("")}
         <div class="hfoot"><span class="note">${Math.round(vol).toLocaleString("pt-BR")} kg levantados${x.dur?` · ${x.dur} min`:""}</span><span class="hfbtns"><button class="linkbtn" data-act="share" data-i="${i}">${ICO.share} Compartilhar</button><button class="linkbtn danger" data-act="delhist" data-i="${i}">${state.confirmDel===i?"Confirmar exclusão":"Excluir"}</button></span></div></div>`:""}
     </div>`;}).join("")}</div>${renderShare()}`;
 }
+document.addEventListener("change", e=>{
+  const s = e.target.closest && e.target.closest("[data-hf]"); if(!s) return;
+  ui[s.dataset.hf] = s.value || null; ui.hdia = null; ui.hopen = null; render();
+});
 
 // ---------- Cópia dos dados: exportar e importar (para levar ao app instalado ou a outro aparelho) ----------
 const bkName = o=>(o.dados.perfil && o.dados.perfil.nome) || (PROFILES[o.perfil] && PROFILES[o.perfil].nome) || o.perfil || "outro perfil";
@@ -4379,7 +4459,7 @@ $("#bkfile").addEventListener("change", async e=>{
 // ---------- Ícones ----------
 const ic = body=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
 const ICO = {
-  down:ic('<path d="M6 9l6 6 6-6"/>'), up:ic('<path d="M6 15l6-6 6 6"/>'), right:ic('<path d="M9 5l7 7-7 7"/>'),
+  down:ic('<path d="M6 9l6 6 6-6"/>'), up:ic('<path d="M6 15l6-6 6 6"/>'), right:ic('<path d="M9 5l7 7-7 7"/>'), left:ic('<path d="M15 5l-7 7 7 7"/>'),
   check:ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), arrowUp:ic('<path d="M12 19V5M6 11l6-6 6 6"/>'), arrowDown:ic('<path d="M12 5v14M6 13l6 6 6-6"/>'),
   note:ic('<path d="M9 17.5V5.5l10-2v12"/><circle class="f" cx="6.5" cy="17.5" r="2.5"/><circle class="f" cx="16.5" cy="15.5" r="2.5"/>'),
   share:ic('<path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 002 2h10a2 2 0 002-2v-5"/>'),
@@ -4934,7 +5014,7 @@ function finishSession(){
   if(aval) enviarAvaliacao(aval, {tipo:String(s.custom ? day.name : day.type||""), exercicios:entries.filter(e=>e.sets.length).length, series:entries.reduce((a,e)=>a+e.sets.length,0), dur:dur>0&&dur<=300?dur:0});
   state.novo = false;
   if(state.planIA) state.planIA.visto = true;
-  state.session = null; ui.min = false; state.view = "historico"; ui.hopen = state.history.length-1; stopTimer(); save(true); render(); window.scrollTo({top:0});
+  state.session = null; ui.min = false; state.view = "historico"; ui.hopen = state.history.length-1; Object.assign(ui, {hmes:null, hdia:null, hft:null, hfe:null}); stopTimer(); save(true); render(); window.scrollTo({top:0});
   return state.history.length-1;
 }
 
@@ -5064,6 +5144,12 @@ view.addEventListener("click", e=>{
     state.hojePick = k==="sug" ? null : k==="d" ? {day:+b.dataset.v, data:today} : {id:b.dataset.v, data:today};
     ui.list = false; ui.planoPronto = false; save(); render(); window.scrollTo({top:0, behavior:"smooth"}); return; }
   if(act==="hopen"){ const i = +b.dataset.i; ui.hopen = ui.hopen===i ? null : i; state.confirmDel = null; render(); return; }
+  if(act==="hmes"){ ui.hmes = hMesShift(hMesAtual(), +b.dataset.d); ui.hdia = null; ui.hopen = null; render(); return; }
+  if(act==="hdia"){ const k = b.dataset.k; ui.hdia = ui.hdia===k ? null : k; ui.hmes = k.slice(0,7); ui.hopen = null;
+    if(ui.hdia){ const l = state.history.map((x,i)=>({x,i})).filter(({x})=>x && x.date && dayKey(x.date)===k && hMatch(x)); if(l.length===1) ui.hopen = l[0].i; }
+    render(); return; }
+  if(act==="hflimpa"){ ui.hft = null; ui.hfe = null; ui.hdia = null; render(); return; }
+  if(act==="hir"){ const i = +b.dataset.i, x = state.history[i]; if(!x) return; ui.hmes = dayKey(x.date).slice(0,7); ui.hdia = null; ui.hopen = i; render(); return; }
   if(act==="pick"){ openPicker("swap", +b.dataset.i); return; }
   if(act==="addpick"){ openPicker("add"); return; }
   if(act==="del"){ d.items.splice(+b.dataset.i,1); save(); render(); }
@@ -5679,7 +5765,7 @@ function initProfile(p){
   fecharSessaoVelha();
   $("#cfgBox").open = !had && !(HOJE[p] && HOJE.data===todayStr());
   if(state.session){ state.view = "treinar"; if(state.session.phase==="rest") ensureTick(); }
-  Object.assign(ui, {min:false, list:false, nota:false, pledit:false, planSub:null, draft:null, editIdx:null, cat:null, hopen:null, bkpend:null, bkmsg:"", prof:false, cfgDraft:null, genAsk:false, troca:null, trocaDesc:false, consent:null, delConta:null});
+  Object.assign(ui, {min:false, list:false, nota:false, pledit:false, planSub:null, draft:null, editIdx:null, cat:null, hopen:null, hmes:null, hdia:null, hft:null, hfe:null, bkpend:null, bkmsg:"", prof:false, cfgDraft:null, genAsk:false, troca:null, trocaDesc:false, consent:null, delConta:null});
   applyHoje();
   // Primeira vez neste perfil: abre em Objetivo para a pessoa configurar o plano (a não ser que o personal já tenha mandado o treino de hoje).
   if(!had) state.novo = true;
