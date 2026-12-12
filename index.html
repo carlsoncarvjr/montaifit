@@ -1003,8 +1003,8 @@ button:active:not(:disabled){transform:scale(.97)}
 .v2 .semcarga{background:#fff}
 html.kb .player.pserie.v2 .phead{background:#fbfaf8;box-shadow:0 12px 14px -8px #fbfaf8}
 html.kb .player.pserie.v2 .mcard,html.kb .player.pserie.v2 .ptip{display:none}
-/* ---------- Aba Saúde no visual claro (teste do estilo novo) ----------
-   A classe html.claro só fica ligada na aba Saúde: troca as cores da página inteira (fundo, cabeçalho e barra de abas). */
+/* ---------- Abas Saúde, Plano e Objetivo no visual claro (teste do estilo novo) ----------
+   A classe html.claro só fica ligada nessas abas: troca as cores da página inteira (fundo, cabeçalho e barra de abas). */
 html.claro{--bg:#f4f1fa;--surface:#fff;--surface-2:#efebf7;--line:#ece8f2;--fg:#141414;--muted:#7d7790;--lil:#8E7CF0;--lil-soft:rgba(142,124,240,.13);
   --accent-soft:rgba(255,117,31,.12);--ok:#1f9d5c;--warn:#c47a06;color-scheme:light;background:#f4f1fa}
 html.claro body{background:linear-gradient(180deg,#fbfaf8 0,#f4f1fa 320px) fixed}
@@ -2418,7 +2418,7 @@ function render(){
   $("#smoke").hidden = false; $("#smoke").classList.toggle("soft", state.view!=="treinar");
   $("#over").innerHTML = ui.consent ? renderConsent() : ui.prof ? renderProfile() : "";
   $("#hdrBack").hidden = !sub;
-  document.documentElement.classList.toggle("claro", saude && !onbAtivo());   // teste do visual claro: só na aba Saúde
+  document.documentElement.classList.toggle("claro", ["saude","plano","objetivo"].includes(state.view) && !onbAtivo());   // teste do visual claro: Saúde, Plano e Objetivo
   const nat = relNativo(); $("#tab-saude").hidden = !nat; $("#tabbar").classList.toggle("t5", nat);
   if(saude && REL.on && !SA.at && !SA.carregando) setTimeout(saCarregar, 0);
   $("#cfgBox").hidden = state.view!=="objetivo";
@@ -3693,7 +3693,7 @@ function saHoje(){
 }
 
 /* ----- Treinos: FC, zonas, recuperação e GPS ----- */
-const SA_ZC = ["#4a3427","#7a4526","#b45a22","#e96a1f","#ffb37a"], SA_ZN = ["Leve","Aquecimento","Aeróbico","Limiar","Máximo"];
+const SA_ZC = ["#d6cff5","#b3a6f2","#8E7CF0","#FF9A57","#FF751F"], SA_ZN = ["Leve","Aquecimento","Aeróbico","Limiar","Máximo"];
 const saFcMax = ()=>Math.max(185, ...SA.treinos.map(t=>t.fcMax||0));
 const saZona = (v,mx)=>Math.min(4,Math.max(0,Math.floor((v/mx-0.5)/0.1)));
 function saHrChart(serie, dur){
@@ -3704,7 +3704,7 @@ function saHrChart(serie, dur){
   const bw=Math.max(1,(W-P.l-P.r)/xmax-0.8);
   let g=""; [80,120,160,200].filter(v=>v<ymax).forEach(v=>g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text class="saax" x="${P.l-5}" y="${y(v)+3}" text-anchor="end">${v}</text>`);
   serie.forEach(s=>{ const v=Math.max(ymin,s.bpm); const fase=s.min<dur?`${s.min}' de treino · ${SA_ZN[saZona(v,mx)]}`:`${s.min-Math.round(dur)}' depois do treino`;
-    g+=`<rect x="${x(s.min).toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(y(ymin)-y(v)).toFixed(1)}" rx="1" fill="${s.min<dur?SA_ZC[saZona(v,mx)]:"#555"}" data-tip="<b>${s.bpm} bpm</b><br>${fase}"/>`; });
+    g+=`<rect x="${x(s.min).toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(y(ymin)-y(v)).toFixed(1)}" rx="1" fill="${s.min<dur?SA_ZC[saZona(v,mx)]:"#cfcadb"}" data-tip="<b>${s.bpm} bpm</b><br>${fase}"/>`; });
   for(let m=0;m<=xmax;m+=30) g+=`<text class="saax" x="${x(m)}" y="${H-6}" text-anchor="middle">${m}'</text>`;
   g+=`<line x1="${x(dur)}" x2="${x(dur)}" y1="${P.t}" y2="${y(ymin)}" stroke="var(--fg)" stroke-dasharray="3 3" opacity=".6"/><text class="saax" x="${x(dur)+4}" y="${P.t+9}" style="fill:var(--fg)">fim</text>`;
   return `<svg class="sachart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Frequência cardíaca minuto a minuto">${g}</svg>`;
@@ -3734,7 +3734,7 @@ function saRecup(serie, dur){
 
 // GPS do futebol: orienta o campo pelo eixo mais comprido, calcula corrida e mapa de calor (1º e 2º tempo separados, para virar pelo lado do ataque).
 const SA_FX = [["Parado",0,2],["Andando",2,7],["Trote",7,12],["Corrida",12,15],["Alta intensidade",15,20],["Sprint",20,99]];
-const SA_FXC = ["#3a3a3a","#4a3427","#7a4526","#b45a22","#e96a1f","#ffb37a"];
+const SA_FXC = ["#e4e0ec","#d6cff5","#b3a6f2","#8E7CF0","#FF9A57","#FF751F"];
 function saMediana(a){ const s=[...a].sort((x,y)=>x-y); return s[Math.floor(s.length/2)]; }
 function saMetros(pts, c0){ const M=111320, C=Math.cos(c0.lat*Math.PI/180); return pts.map(p=>[p.t/1000, (p.lon-c0.lon)*M*C, (p.lat-c0.lat)*M, Math.max(0,p.v||0), p.acc||0]); }
 function saLimpar(p){
