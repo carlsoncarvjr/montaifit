@@ -1037,6 +1037,37 @@ html.claro .sa button.primary,html.claro .sa .pbtn.primary{background:#141414;co
 html.claro .sa button.sec,html.claro .sa .pbtn.sec{background:#fff;color:var(--fg);border:1px solid var(--line);border-radius:999px}
 html.claro .sasync{font-size:.78rem}
 html.claro .sademo{background:var(--lil-soft);color:#6b58d6;font-weight:700;border-radius:999px;padding:3px 10px;font-size:.72rem}
+/* Plano e Objetivo no claro: cartões brancos com sombra leve, escolhas em pílula preta */
+html.claro :is(.panel,.hcard,.wkcard,.backup,.progrow,.progsum,.myrow,.msum,.mrow,.othcard,.addex,.namefield,.mempty,.btips,.optcard,.goalprev,.ianota,.iatext,.catitem,.catq){
+  background:#fff;border-color:transparent;box-shadow:0 6px 22px rgba(60,40,120,.07)}
+html.claro .panel{border-radius:24px}
+html.claro .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
+html.claro .optcard{border-radius:20px;border:1.5px solid transparent}
+html.claro .optcard .tk{border-color:#cfc9dc}
+html.claro .optcard[aria-pressed="true"]{background:#fff;border-color:#141414}
+html.claro .optcard[aria-pressed="true"] .tk{background:#141414;border-color:#141414;color:#fff}
+html.claro .segs{background:#fff;border-radius:999px;padding:5px;box-shadow:0 4px 18px rgba(60,40,120,.07)}
+html.claro .segs button{border-radius:999px}
+html.claro .segs button[aria-pressed="true"]{background:#141414;color:#fff}
+html.claro .chips .chip{background:#fff;box-shadow:0 2px 10px rgba(60,40,120,.06)}
+html.claro .chips .chip[aria-pressed="true"]{background:#141414;color:#fff}
+html.claro .goalprev{background:linear-gradient(135deg,#ece6ff,#fff1e6);box-shadow:none}
+html.claro .gpdays span{background:#fff}
+html.claro .gpdays i{background:linear-gradient(135deg,#FF751F,#8E7CF0);color:#fff}
+html.claro .sugcard2{--fg:#F5F3EE;color:#F5F3EE;border-radius:24px;box-shadow:0 10px 30px rgba(60,40,120,.16)}
+html.claro .daytabs{scrollbar-width:none}
+html.claro .daytabs::-webkit-scrollbar{display:none}
+html.claro .daytab{background:var(--surface-2);border-radius:18px;box-shadow:none}
+html.claro .daytab[aria-selected="true"]{background:#141414;color:#fff;box-shadow:none}
+html.claro .daytab[aria-selected="true"] span{color:rgba(255,255,255,.7)}
+html.claro .row .meta input{background:var(--surface-2);border-color:transparent;border-radius:12px}
+html.claro .thumb{background:var(--surface-2);border-radius:12px}
+html.claro :is(.planhome,.mine,.grid2,.goal,.iaform) button.primary{background:#141414;color:#fff;border-radius:999px;border:0}
+html.claro :is(.planhome,.mine,.grid2,.goal,.iaform) button.sec{background:#fff;color:var(--fg);border:1px solid var(--line);border-radius:999px}
+html.claro .savebar{background:var(--bg);box-shadow:0 20px 0 var(--bg)}
+html.claro .savebar .pbtn{box-shadow:0 8px 24px rgba(60,40,120,.18)}
+html.claro .savebar::before{background:linear-gradient(to bottom,rgba(244,241,250,0),var(--bg));border-bottom:0}
+html.claro .toast{background:#141414;color:#fff;border-color:#141414}
 /* prontidão: anel grande no meio, número dentro */
 .sahero{align-items:center;text-align:center!important}
 .sahero .sah3{align-self:flex-start}
