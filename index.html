@@ -932,6 +932,76 @@ button:active:not(:disabled){transform:scale(.97)}
 .chip{transition:background-color .2s,color .2s,transform .14s}
 .nota,.duvresp{animation:trfade .26s cubic-bezier(.2,.8,.2,1) both}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---------- Tela da série no visual claro (teste do estilo novo) ----------
+   Vale só para .player.pserie.v2. As folhas (opções, ficha, anilhas, dúvida) continuam escuras. */
+.player.pserie.v2{--bg:#f1eef8;--surface:#fff;--surface-2:#f1efeb;--line:#ebe7e1;--fg:#141414;--muted:#837d75;--lil:#8E7CF0;
+  color:var(--fg);color-scheme:light;background:linear-gradient(180deg,#fbfaf8 0%,#f1eef8 100%);gap:14px}
+.player.pserie.v2 .sheet2,.player.pserie.v2 .scrim{--bg:#141414;--surface:#1e1e1e;--surface-2:#303030;--line:#2a2a2a;--fg:#F5F3EE;--muted:#a19d95;color:var(--fg);color-scheme:dark}
+.player.pserie.v2 .phead{gap:10px}
+.v2 .ptop .icon{background:#fff;box-shadow:0 6px 16px rgba(40,30,60,.10)}
+.v2 .ptop .icon svg{width:22px;height:22px}
+.v2 .pmid{gap:0;line-height:1.25;text-align:center;min-width:0}
+.v2 .pmid b{font-size:1.06rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.v2 .pmid small{font-size:.8rem;color:var(--muted);font-weight:400}
+.v2 .sline{display:flex;justify-content:space-between;gap:12px;font-size:.8rem;margin-top:4px}
+.v2 .sline b{font-weight:600;white-space:nowrap}
+.v2 .sline span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.v2 .sbar{display:flex;gap:8px}
+.v2 .sbar i{flex:1;height:4px;border-radius:2px;background:#e3e0dc}
+.v2 .sbar i.d{background:linear-gradient(90deg,#FF751F,#FFA15A)}
+.v2 .sbar i.c{background:linear-gradient(90deg,#BEB2FA,#8E7CF0)}
+.player.pserie.v2 .pvis{background:none;min-height:210px;border-radius:0;container-type:size}
+.player.pask.v2 .pvis{min-height:120px}
+.v2 .sring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.v2 .sring circle{fill:none;stroke:#e3e0dc;stroke-width:7;stroke-linecap:round;transition:stroke .3s}
+.v2 .sring circle.d{stroke:url(#sgD)}
+.v2 .sring circle.c{stroke:url(#sgC)}
+.v2 .sring .halo{fill:rgba(255,255,255,.6);stroke:none}
+.v2 .sring .disc{fill:url(#sgB);stroke:none}
+.v2 .pvis canvas{height:44%;height:min(44cqh,36cqw);max-width:none}
+.v2 .pinfo{text-align:center;display:flex;flex-direction:column;gap:2px}
+.player.pserie.v2 .pname{font-size:clamp(1.4rem,6.4vw,1.75rem);font-weight:700;letter-spacing:-.02em}
+.v2 .pultima{font-size:.92rem}
+.v2 .mcard{display:flex;background:#fff;border-radius:22px;padding:12px 4px;box-shadow:0 8px 22px rgba(40,30,60,.08)}
+.v2 .mt{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:center;padding:0 10px;min-width:0}
+.v2 .mt+.mt{border-left:1px solid var(--line)}
+.v2 .mt .mi{grid-row:1/3}
+.v2 .mt b{font-size:1rem;font-weight:600;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v2 .mt small{font-size:.72rem;color:var(--muted);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v2 .mi{display:grid;place-items:center;color:var(--lil)}
+.v2 .mi .ic{width:22px;height:22px;vertical-align:0}
+.v2 .mi.up{color:var(--accent)}
+.v2 .mi.down{color:var(--fg)}
+.v2 .ptip{display:flex;align-items:center;gap:10px;border-radius:24px;padding:10px 10px 10px 14px;background:linear-gradient(90deg,#fff1e6,#eee9fc)}
+.v2 .ptip .mi{color:var(--accent)}
+.v2 .ptip p{margin:0;flex:1;font-size:.86rem;line-height:1.3}
+.v2 .pact{justify-content:center}
+.v2 .ptip .pact{flex:none;flex-direction:column;gap:6px}
+.v2 .metabtn{background:#fff;box-shadow:0 4px 12px rgba(40,30,60,.08);color:var(--fg);padding:8px 16px}
+.v2 .metabtn.duv{background:var(--lil);color:#fff;box-shadow:none}
+.v2 .stpcard{background:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v2 .stpcard.um{grid-template-columns:1fr}
+.v2 .stp{background:#fff;border-radius:999px;padding:8px;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:2px;box-shadow:0 8px 22px rgba(40,30,60,.08)}
+.v2 .stp+.stp{border-top:none}
+.v2 .sq{width:44px;height:44px;border-radius:50%;background:var(--surface-2);font-size:1.5rem;color:var(--fg)}
+.v2 .sq.mais{background:#141414;color:#fff}
+.v2 .sval{flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0}
+.v2 .svn{display:flex;align-items:baseline;justify-content:center;gap:3px}
+.v2 .bignum{font-size:1.3rem;font-weight:700;text-align:right;width:3.4ch}
+.v2 #prp{width:2.2ch}
+.v2 .sval em{font-size:.75rem;font-weight:500}
+.v2 .stl{font-size:.72rem;color:var(--muted);font-weight:400;line-height:1.1}
+.v2 .stp.ask{box-shadow:0 0 0 2px var(--accent),0 8px 22px rgba(40,30,60,.08)}
+.v2 .stp.ask .bignum{width:3.4ch;padding:0 2px;background:transparent;box-shadow:none}
+.player.pserie.v2 .pbar{background:var(--bg);box-shadow:0 -14px 18px -6px var(--bg)}
+.v2 .regrow{align-items:center}
+.v2 .regrow .pbtn{height:58px;border-radius:999px;background:#141414;border-color:#141414;color:#fff;font-weight:600;font-size:1.08rem;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 24px rgba(20,20,20,.22)}
+.v2 .mic{width:58px;height:58px;border-radius:50%;background:#e9e6e2;color:var(--fg)}
+.v2 .mic.on{background:var(--accent);color:#fff}
+.v2 .mic .ic{width:24px;height:24px;vertical-align:0}
+.v2 .semcarga{background:#fff}
+html.kb .player.pserie.v2 .phead{background:#fbfaf8;box-shadow:0 12px 14px -8px #fbfaf8}
+html.kb .player.pserie.v2 .mcard,html.kb .player.pserie.v2 .ptip{display:none}
 </style>
 
 <div class="smoke" id="smoke" aria-hidden="true" hidden><i></i><i></i><i></i></div>
@@ -4102,6 +4172,23 @@ function ultimaVez(L){
   if(kg) return `${esc(String(st.kg).trim())} kg${reps?` × ${esc(String(st.reps).trim())}`:""}`;
   return `${esc(String(st.reps).trim())} reps`;
 }
+// Tela da série no visual claro (teste): anel com as séries em volta da animação, cartão com meta, carga e
+// descanso, dica da carga e carga/repetições em dois botões com − e +. Mesmos campos e data-act de antes.
+const V2ICO = {
+  meta:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle class="f" cx="12" cy="12" r="1.3"/></svg>',
+  rest:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M9.5 3h5"/></svg>',
+  tip:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 00-3.4 10.9c.6.5.9 1.2.9 2.1h5c0-.9.3-1.6.9-2.1A6 6 0 0012 3z"/></svg>',
+  corpo:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 8.5v6M7.5 10.5l4.5-2 4.5 2M9.5 21l2.5-6.5 2.5 6.5"/></svg>'
+};
+function serieAnel(en, si){
+  const n = en.sets.length, R = 88, C = 2*Math.PI*R, gap = n>1 ? 14 : 0, len = C/n - gap;
+  const arcs = en.sets.map((x,i)=>`<circle class="${x.done?"d":i===si?"c":""}" cx="100" cy="100" r="${R}" stroke-dasharray="${Math.max(len,1).toFixed(1)} ${C.toFixed(1)}" transform="rotate(${(-90 + i*360/n + (gap/2)/C*360).toFixed(2)} 100 100)"/>`).join("");
+  return `<svg class="sring" viewBox="0 0 200 200" aria-hidden="true"><defs>
+    <linearGradient id="sgD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF751F"/><stop offset="1" stop-color="#FFA15A"/></linearGradient>
+    <linearGradient id="sgC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BEB2FA"/><stop offset="1" stop-color="#8E7CF0"/></linearGradient>
+    <radialGradient id="sgB" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#262626"/><stop offset="1" stop-color="#141414"/></radialGradient></defs>
+    <circle class="halo" cx="100" cy="100" r="99"/>${arcs}<circle class="disc" cx="100" cy="100" r="74"/></svg>`;
+}
 function renderSet(s, p){
   const en = s.entries[p.ei], e = BY[en.id], st = draft(en, p.si), sg = suggest(en.id, entryReps(en));
   const L = lastEntry(en.id);
@@ -4109,34 +4196,51 @@ function renderSet(s, p){
   // Primeira vez no exercício com carga: pergunta a carga (o campo abre o teclado no toque de Começar/Registrar).
   const ask = e.eq!=="c" && !sg.kg && !en.sets.some(x=>x.done && toNum(x.kg));
   const rt = entryReps(en).trim(), seg = ehTempo(rt);
-  // Na primeira série, uma linha com o porquê da carga: subiu (bateu a meta) ou desceu (falhou duas vezes).
-  const meta = p.si!==0 ? "" : sg.up && !sg.kg ? `<span class="up">${ICO.arrowUp} ${esc(sg.hint)}</span>`
-    : sg.up ? `<span class="up">${ICO.arrowUp} Carga nova: ${sg.kg} kg</span><span>${esc(sg.hint)}</span>`
-    : sg.down ? `<span class="down">${ICO.arrowDown} Carga menor: ${sg.kg} kg</span><span>${esc(sg.hint)}</span>` : "";
+  // Na primeira série, a dica da carga: subiu (bateu a meta) ou desceu (falhou duas vezes).
+  const dica = p.si===0 && (sg.up || sg.down) ? sg.hint : "";
   const ultima = ultimaVez(L);
   const semCarga = ui.semCarga && ui.semCarga.ei===p.ei && ui.semCarga.si===p.si && !toNum(st.kg);
-  return `<div class="player pserie${ask?" pask":""}">
+  const d = sessDay(s), tit = d ? (s.custom ? d.name : d.type) : "Treino";
+  const prox = s.entries.findIndex((x,i)=>i>p.ei && x.sets.some(y=>!y.done));
+  const dn = en.sets.filter(x=>x.done).length;
+  // Cartão de números: meta de repetições, carga (nova, menor ou a de sempre) e descanso
+  const mets = [];
+  if(rt) mets.push(`<div class="mt"><span class="mi">${V2ICO.meta}</span><b>${esc(metaTxt(rt))}</b><small>${seg?"meta em segundos":"meta de reps"}</small></div>`);
+  if(p.si===0 && sg.up && sg.kg) mets.push(`<div class="mt"><span class="mi up">${ICO.arrowUp}</span><b>${esc(sg.kg)} kg</b><small>carga nova</small></div>`);
+  else if(p.si===0 && sg.down && sg.kg) mets.push(`<div class="mt"><span class="mi down">${ICO.arrowDown}</span><b>${esc(sg.kg)} kg</b><small>carga menor</small></div>`);
+  else if(e.eq==="c") mets.push(`<div class="mt"><span class="mi">${V2ICO.corpo}</span><b>Corpo</b><small>peso do corpo</small></div>`);
+  mets.push(`<div class="mt"><span class="mi">${V2ICO.rest}</span><b>${mmss(restSec(en))}</b><small>descanso</small></div>`);
+  const extras = `${usesBar(en.id)?`<button class="metabtn" data-act="sheet" data-s="plates">Anilhas</button>`:""}${FB_ON && IA_PRONTA?`<button class="metabtn duv" data-act="sheet" data-s="duvida">Dúvida</button>`:""}`;
+  return `<div class="player pserie v2${ask?" pask":""}">
     <div class="phead">
-    ${topBar(s, `Série ${p.si+1} de ${en.sets.length}`, segsFor(en, p.si))}
-    <h2 class="pname">${esc(e.name)}</h2>
+      <div class="ptop">
+        <button class="icon" data-act="pback" aria-label="Voltar para Hoje (o treino continua)">${icon("M15 5l-7 7 7 7")}</button>
+        <div class="pmid"><b>${esc(tit)}</b><small>Exercício ${p.ei+1} de ${s.entries.length}</small></div>
+        <button class="icon" data-act="pmenu" aria-label="Opções do treino">${icon("M5 12h.01M12 12h.01M19 12h.01")}</button>
+      </div>
+      <div class="sline"><b>Série ${p.si+1} de ${en.sets.length}</b>${prox>=0?`<span>A seguir: ${esc(BY[s.entries[prox].id]?.name||"")}</span>`:""}</div>
+      <div class="sbar" role="img" aria-label="${dn} de ${en.sets.length} séries feitas">${en.sets.map((x,i)=>`<i class="${x.done?"d":i===p.si?"c":""}"></i>`).join("")}</div>
     </div>
-    <div class="pvis"><canvas class="anim" data-ex="${en.id}" aria-label="Demonstração: ${esc(e.name)}"></canvas></div>
-    ${ultima?`<p class="pultima">Última vez: <b>${ultima}</b></p>`:""}
-    ${meta?`<div class="pmeta">${meta}</div>`:""}
-    <div class="pact"><button class="metabtn" data-act="sheet" data-s="ficha">${ICO.swap} Exercício ${p.ei+1} de ${s.entries.length}</button>${usesBar(en.id)?`<button class="metabtn" data-act="sheet" data-s="plates">Anilhas</button>`:""}${FB_ON && IA_PRONTA?`<button class="metabtn" data-act="sheet" data-s="duvida">Dúvida</button>`:""}</div>
+    <div class="pvis">${serieAnel(en, p.si)}<canvas class="anim" data-ex="${en.id}" aria-label="Demonstração: ${esc(e.name)}"></canvas></div>
+    <div class="pinfo"><h2 class="pname">${esc(e.name)}</h2>${ultima?`<p class="pultima">Última vez: <b>${ultima}</b></p>`:""}</div>
+    ${ask?"":`<div class="mcard">${mets.join("")}</div>`}
+    ${dica ? `<div class="ptip"><span class="mi">${V2ICO.tip}</span><p>${esc(dica)}</p>${extras?`<div class="pact">${extras}</div>`:""}</div>`
+      : extras ? `<div class="pact">${extras}</div>` : ""}
     ${ask?`<p class="askkg"><label for="pkg">Qual carga você usa ${artigo(e.name)} ${esc(e.name.charAt(0).toLowerCase()+e.name.slice(1))}?</label><small>Toque no número para digitar ou use − e +.</small></p>`:""}
-    <div class="stpcard">
-      ${bw?"":`<div class="stp${ask?" ask":""}"><span class="stl">Carga</span>
-        <label class="sval"><input class="bignum" id="pkg" inputmode="decimal" enterkeyhint="done" autocomplete="off" data-act="pval" data-f="kg" data-e="${p.ei}" data-s="${p.si}" value="${esc(st.kg)}" placeholder="${ask?"?":"0"}" aria-label="Carga em kg"${ask?" data-ask":""}><em>kg</em></label>
-        <button class="sq" data-act="step" data-f="kg" data-d="-1" aria-label="Diminuir carga">−</button><button class="sq" data-act="step" data-f="kg" data-d="1" aria-label="Aumentar carga">+</button></div>`}
-      <div class="stp"><span class="stl">${seg?"Segundos":"Repetições"}${rt?`<small class="smeta">Meta: ${esc(metaTxt(rt))}</small>`:""}</span>
-        <label class="sval"><input class="bignum" id="prp" inputmode="numeric" enterkeyhint="done" autocomplete="off" data-act="pval" data-f="reps" data-e="${p.ei}" data-s="${p.si}" value="${esc(st.reps)}" placeholder="0" aria-label="${seg?"Segundos":"Repetições"}${rt?", meta "+esc(metaTxt(rt)):""}"></label>
-        <button class="sq" data-act="step" data-f="reps" data-d="-1" aria-label="${seg?"Diminuir segundos":"Diminuir repetições"}">−</button><button class="sq" data-act="step" data-f="reps" data-d="1" aria-label="${seg?"Aumentar segundos":"Aumentar repetições"}">+</button></div>
+    <div class="stpcard${bw?" um":""}">
+      ${bw?"":`<div class="stp${ask?" ask":""}">
+        <button class="sq" data-act="step" data-f="kg" data-d="-1" aria-label="Diminuir carga">−</button>
+        <label class="sval"><span class="svn"><input class="bignum" id="pkg" inputmode="decimal" enterkeyhint="done" autocomplete="off" data-act="pval" data-f="kg" data-e="${p.ei}" data-s="${p.si}" value="${esc(st.kg)}" placeholder="${ask?"?":"0"}" aria-label="Carga em kg"${ask?" data-ask":""}><em>kg</em></span><span class="stl">Carga</span></label>
+        <button class="sq mais" data-act="step" data-f="kg" data-d="1" aria-label="Aumentar carga">+</button></div>`}
+      <div class="stp">
+        <button class="sq" data-act="step" data-f="reps" data-d="-1" aria-label="${seg?"Diminuir segundos":"Diminuir repetições"}">−</button>
+        <label class="sval"><span class="svn"><input class="bignum" id="prp" inputmode="numeric" enterkeyhint="done" autocomplete="off" data-act="pval" data-f="reps" data-e="${p.ei}" data-s="${p.si}" value="${esc(st.reps)}" placeholder="0" aria-label="${seg?"Segundos":"Repetições"}${rt?", meta "+esc(metaTxt(rt)):""}"><em>${seg?"s":"reps"}</em></span><span class="stl">${seg?"Segundos":"Repetições"}</span></label>
+        <button class="sq mais" data-act="step" data-f="reps" data-d="1" aria-label="${seg?"Aumentar segundos":"Aumentar repetições"}">+</button></div>
     </div>
     <div class="pbar">
     <p class="vozlive" id="voztxt" role="status">${ui.voz ? esc(ui.voz.txt || "Ouvindo… diga a carga e as repetições") : esc(ui.vozOk ? "" : vozMsg())}</p>
     ${semCarga?`<div class="semcarga" role="group" aria-label="Registrar sem carga?"><b>Registrar sem carga?</b><div class="scbtns"><button class="sec" data-act="porcarga">Pôr a carga</button><button class="primary" data-act="semcarga">Sim, sem carga</button></div></div>`
-    :`<div class="regrow">${vozOk()?`<button class="mic${ui.voz?" on":""}" data-act="voz" aria-label="${ui.voz?"Parar de ouvir":"Registrar a série falando"}" aria-pressed="${!!ui.voz}">${MIC_ICO}</button>`:""}<button class="primary pbtn" data-act="register">Registrar série</button></div>`}
+    :`<div class="regrow">${vozOk()?`<button class="mic${ui.voz?" on":""}" data-act="voz" aria-label="${ui.voz?"Parar de ouvir":"Registrar a série falando"}" aria-pressed="${!!ui.voz}">${MIC_ICO}</button>`:""}<button class="primary pbtn" data-act="register">${ICO.check} Registrar série</button><button class="mic troca" data-act="sheet" data-s="ficha" aria-label="Fazer outro exercício (exercício ${p.ei+1} de ${s.entries.length})">${ICO.swap}</button></div>`}
     </div>
     ${renderSheet(s, p)}
   </div>`;
