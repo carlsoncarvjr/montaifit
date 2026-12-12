@@ -1003,6 +1003,64 @@ button:active:not(:disabled){transform:scale(.97)}
 .v2 .semcarga{background:#fff}
 html.kb .player.pserie.v2 .phead{background:#fbfaf8;box-shadow:0 12px 14px -8px #fbfaf8}
 html.kb .player.pserie.v2 .mcard,html.kb .player.pserie.v2 .ptip{display:none}
+/* ---------- Aba Saúde no visual claro (teste do estilo novo) ----------
+   A classe html.claro só fica ligada na aba Saúde: troca as cores da página inteira (fundo, cabeçalho e barra de abas). */
+html.claro{--bg:#f4f1fa;--surface:#fff;--surface-2:#efebf7;--line:#ece8f2;--fg:#141414;--muted:#7d7790;--lil:#8E7CF0;--lil-soft:rgba(142,124,240,.13);
+  --accent-soft:rgba(255,117,31,.12);--ok:#1f9d5c;--warn:#c47a06;color-scheme:light;background:#f4f1fa}
+html.claro body{background:linear-gradient(180deg,#fbfaf8 0,#f4f1fa 320px) fixed}
+html.claro .smoke{display:none!important}
+html.claro .tabbar{background:#fff;border-color:rgba(20,20,20,.06);box-shadow:0 10px 30px rgba(60,40,120,.12)}
+@media (max-width:819px){ html.claro .tabbar{box-shadow:0 0 0 12px var(--bg),0 48px 0 12px var(--bg),0 -6px 22px 6px rgba(60,40,120,.08)} }
+html.claro .tabbar .tab[aria-selected="true"]{color:var(--fg)}
+html.claro .tabbar .tab[aria-selected="true"] svg{background:#141414;color:#fff;stroke:#fff}
+html.claro .avatar{box-shadow:0 0 0 2px #fff}
+html.claro #satip{background:#141414;border-color:#141414}
+html.claro .sa{gap:14px}
+html.claro .satabs{background:#fff;border-radius:999px;padding:5px;box-shadow:0 4px 18px rgba(60,40,120,.07)}
+html.claro .satabs button{border-radius:999px;font-weight:600;padding:9px 2px}
+html.claro .satabs button[aria-selected="true"]{background:#141414;color:#fff}
+html.claro .sacard{border:0;border-radius:24px;padding:18px;box-shadow:0 6px 24px rgba(60,40,120,.07)}
+html.claro .sacard h2{font-size:1.1rem}
+html.claro .sah3{font-size:.78rem;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+html.claro .sastat{background:var(--surface-2);border-radius:16px;padding:10px 11px}
+html.claro .sapill{background:var(--accent-soft)}
+html.claro .sapill.ok{background:rgba(31,157,92,.12);color:#1f9d5c}
+html.claro .sapill.warn{background:rgba(196,122,6,.13);color:#b26e05}
+html.claro .saup{color:#b26e05}html.claro .sadown{color:#1f9d5c}
+html.claro .sachip{background:#fff;box-shadow:0 2px 10px rgba(60,40,120,.06)}
+html.claro .sachip[aria-pressed="true"]{background:#141414;color:#fff}
+html.claro .sachip[aria-pressed="true"] small{color:#fff}
+html.claro .saia{background:linear-gradient(135deg,#ece6ff,#fff1e6);box-shadow:none}
+html.claro .saia .sah3{color:#6b58d6!important}
+html.claro .saia p{color:#2a2540}
+html.claro .sa button.primary,html.claro .sa .pbtn.primary{background:#141414;color:#fff;border-radius:999px;border:0}
+html.claro .sa button.sec,html.claro .sa .pbtn.sec{background:#fff;color:var(--fg);border:1px solid var(--line);border-radius:999px}
+html.claro .sasync{font-size:.78rem}
+html.claro .sademo{background:var(--lil-soft);color:#6b58d6;font-weight:700;border-radius:999px;padding:3px 10px;font-size:.72rem}
+/* prontidão: anel grande no meio, número dentro */
+.sahero{align-items:center;text-align:center!important}
+.sahero .sah3{align-self:flex-start}
+.saringbox{position:relative;width:190px;height:190px;margin:2px auto 0}
+.sahero .saring{width:190px;height:190px;flex:none;display:block}
+.saringtxt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.saringtxt b{font-size:3.1rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.saringtxt small{color:var(--muted);font-size:.8rem;font-weight:600;margin-top:2px}
+.sahero .sagrid3{width:100%;margin-top:6px;text-align:left}
+.saic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;margin-bottom:5px}
+.saic svg{width:16px;height:16px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sastat:nth-child(2) .saic svg{stroke:#e0457b}
+.sastat:nth-child(3) .saic svg{stroke:var(--lil,#8E7CF0)}
+/* sem Apple Watch */
+.savazio{align-items:center;text-align:center!important;padding:26px 20px 22px!important;gap:10px!important}
+.savzico{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#FF751F,#8E7CF0);margin-bottom:4px}
+.savzico svg{width:38px;height:38px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.savazio h2{font-size:1.35rem!important}
+.salist{list-style:none;margin:4px 0 6px;padding:0;display:flex;flex-direction:column;gap:8px;width:100%;text-align:left}
+.salist li{display:flex;flex-direction:column;gap:1px;background:var(--surface-2);border-radius:16px;padding:10px 14px}
+.salist li b{font-size:.92rem}
+.salist li span{color:var(--muted);font-size:.82rem;line-height:1.35}
+.savazio .pbtn{width:100%;padding:15px;font-weight:700;font-size:1rem}
+.sademonote{color:#6b58d6!important}
 </style>
 
 <div class="smoke" id="smoke" aria-hidden="true" hidden><i></i><i></i><i></i></div>
@@ -2360,6 +2418,7 @@ function render(){
   $("#smoke").hidden = false; $("#smoke").classList.toggle("soft", state.view!=="treinar");
   $("#over").innerHTML = ui.consent ? renderConsent() : ui.prof ? renderProfile() : "";
   $("#hdrBack").hidden = !sub;
+  document.documentElement.classList.toggle("claro", saude && !onbAtivo());   // teste do visual claro: só na aba Saúde
   const nat = relNativo(); $("#tab-saude").hidden = !nat; $("#tabbar").classList.toggle("t5", nat);
   if(saude && REL.on && !SA.at && !SA.carregando) setTimeout(saCarregar, 0);
   $("#cfgBox").hidden = state.view!=="objetivo";
@@ -3429,8 +3488,37 @@ function natPlugin(n){
     return (opts)=>C.nativePromise(n, m, opts||{});
   }});
 }
-function relNativo(){ return !!natPlugin("SaudeWatch"); }
-function relSW(){ return natPlugin("SaudeWatch"); }
+// Só para a prévia de teste (rawcdn.githack.com): um relógio de mentira com dados de exemplo, para ver a aba Saúde no navegador.
+// Não vale no site, no iPhone nem no claude.ai. Tirar antes de juntar no main.
+const SA_DEMO = /(^|\.)githack\.com$/.test(location.hostname) && !(window.claude && window.claude.use);
+let SA_DEMO_SW = null;
+function saDemoSW(){ return SA_DEMO_SW || (SA_DEMO_SW = (()=>{
+  const DIA=864e5, hoje=new Date(); hoje.setHours(12,0,0,0); const h0=hoje.getTime();
+  const ond=(i,a,b)=>Math.sin(i*a)*b, d2=ms=>saDia(ms);
+  const dias=[]; for(let i=59;i>=0;i--){ const t=h0-i*DIA, tot=+(7.1+ond(i,1.3,.7)+ond(i,.4,.35)).toFixed(2);
+    dias.push({dia:d2(t), hrv:Math.round(47+ond(i,.9,5)+ond(i,2.1,2)), fcr:Math.round(58+ond(i,1.1,2)+ond(i,.3,1)),
+      sono:{total:tot, profundo:+(tot*.17).toFixed(2), rem:+(tot*.22).toFixed(2), leve:+(tot*.61).toFixed(2)}}); }
+  const ult=dias[dias.length-1]; ult.hrv=53; ult.fcr=56; ult.sono={total:7.35, profundo:1.25, rem:1.6, leve:4.5};
+  const tipos=[["Musculação",20,58],["Futebol",41,92],["Caminhada",52,42],["Musculação",20,64],["Corrida",37,35],["Musculação",20,55],["Futebol",41,88],["Musculação",20,61]];
+  const treinos=tipos.map(([tipo,cod,dur],k)=>{ const ini=h0-(2+k*3)*DIA+(k%2?7:-4.5)*36e5;
+    return {id:"exemplo-"+k, tipo, tipoCodigo:cod, inicio:ini, fim:ini+dur*6e4, duracaoMin:dur, kcal:Math.round(dur*(cod===41?9.4:6.2)),
+      fcMedia:cod===41?148:cod===37?152:cod===52?104:118, fcMax:cod===41?186:cod===37?171:cod===52?122:158, distanciaM:cod===37?5200:cod===52?3100:null}; });
+  const serie=t=>{ const r=[]; for(let m=0;m<=Math.round(t.duracaoMin)+30;m++){ let b;
+      if(m<t.duracaoMin) b=t.fcMedia+ond(m,.45,14)+ond(m,.13,8)-(m<6?(6-m)*7:0); else { const q=m-t.duracaoMin; b=95+(t.fcMax-30-95)*Math.exp(-q/3); }
+      if(m<t.duracaoMin || m%2===0) r.push({min:m, bpm:Math.round(Math.min(t.fcMax,b))}); } return r; };
+  return {
+    pedirPermissao: async()=>({}),
+    resumoDias: async({dias:n})=>({dias:dias.slice(-n)}),
+    treinos: async({limite})=>({treinos:treinos.slice(0,limite)}),
+    corpo: async()=>({peso:{valor:81.4, data:h0-3*DIA}, gorduraPct:{valor:17.8, data:h0-3*DIA}, magraKg:{valor:66.9, data:h0-3*DIA}, imc:{valor:25.1, data:h0-3*DIA},
+      vo2:[0,60,120,180,240,300,360].map((d,i)=>({data:h0-(360-d)*DIA, valor:+(41.2+i*.55+ond(i,1.7,.4)).toFixed(1)}))}),
+    serieFC: async({inicio})=>{ const t=treinos.find(x=>Math.abs(x.inicio-inicio)<1000); return {serie:t?serie(t):[]}; },
+    rota: async()=>({pontos:[]})
+  };
+})()); }
+if(SA_DEMO) REL.on = false;   // a prévia sempre começa sem relógio conectado, para mostrar a tela vazia
+function relNativo(){ return SA_DEMO || !!natPlugin("SaudeWatch"); }
+function relSW(){ return SA_DEMO ? saDemoSW() : natPlugin("SaudeWatch"); }
 function relogioCard(){
   if(REL.on && !REL.dados && !REL.carregando && !REL.erro) setTimeout(relCarregar, 0);
   return `<section class="rel" id="relogio">${relHtml()}</section>`;
@@ -3454,7 +3542,7 @@ function relHtml(){
     <button class="primary" data-rel="conectar">Conectar Apple Watch</button>`;
   if(REL.carregando && !REL.dados) return `<div class="othhead"><h3>Apple Watch</h3></div><p class="relp">Lendo o app Saúde…</p>`;
   if(REL.erro) return `<div class="othhead"><h3>Apple Watch</h3></div><p class="relp">Não consegui ler o app Saúde: ${esc(REL.erro)}</p><button class="sec" data-rel="atualizar">Tentar de novo</button>`;
-  const D=REL.dados||{treinos:[],dias:[]}, u=D.treinos[0];
+  const D=REL.dados||{treinos:[],dias:[]}, u=D.treinos[0], ex=SA_DEMO?` <small class="note">· dados de exemplo</small>`:"";
   const ult=k=>{ for(let i=D.dias.length-1;i>=0;i--){ const v=k(D.dias[i]); if(v!=null) return v; } return null; };
   const fcr=ult(d=>d.fcr), hrv=ult(d=>d.hrv), sono=ult(d=>d.sono&&d.sono.total>=3?d.sono.total:null);
   const hm=h=>`${Math.floor(h)}h${String(Math.round((h%1)*60)).padStart(2,"0")}`;
@@ -3463,10 +3551,10 @@ function relHtml(){
       <div><small>HRV</small><b>${hrv!=null?Math.round(hrv):"–"}</b><small>ms</small></div>
       <div><small>Sono</small><b>${sono!=null?hm(sono):"–"}</b><small>última noite</small></div>
     </div>`;
-  if(!u) return `<div class="othhead"><h3>Apple Watch</h3><button class="linkbtn" data-rel="atualizar">Atualizar</button></div>
+  if(!u) return `<div class="othhead"><h3>Apple Watch${ex}</h3><button class="linkbtn" data-rel="atualizar">Atualizar</button></div>
     ${rec}<button class="sec relver" data-sa="abrir">Ver prontidão, corpo e recuperação</button><p class="relp">Nenhum treino nos últimos 60 dias. Se você não liberou o acesso, libere em Ajustes › Saúde › Acesso a Dados e Dispositivos › MontAI Fit.</p>`;
   const km=u.distanciaM?(u.distanciaM/1000).toFixed(1).replace(".",","):null;
-  return `<div class="othhead"><h3>Apple Watch</h3><button class="linkbtn" data-rel="atualizar">${REL.carregando?"Atualizando…":"Atualizar"}</button></div>
+  return `<div class="othhead"><h3>Apple Watch${ex}</h3><button class="linkbtn" data-rel="atualizar">${REL.carregando?"Atualizando…":"Atualizar"}</button></div>
     <div class="relcard">
       <small>Último treino · ${esc(relData(u.inicio))}</small>
       <b class="reltit">${esc(u.tipo)}</b>
@@ -3571,20 +3659,30 @@ function saSugestao(p, b){
   return txt.join(" ");
 }
 function saAnel(p){
-  const R=52, C=2*Math.PI*R;
-  return `<svg viewBox="0 0 130 130" class="saring" role="img" aria-label="Prontidão ${p} de 100"><circle cx="65" cy="65" r="${R}" fill="none" stroke="var(--surface-2)" stroke-width="12"/><circle cx="65" cy="65" r="${R}" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 65 65)"/></svg>`;
+  // Visual claro (teste): anel grosso com degradê laranja → lilás, como o anel das séries.
+  const R=60, C=2*Math.PI*R;
+  return `<svg viewBox="0 0 150 150" class="saring" role="img" aria-label="Prontidão ${p} de 100"><defs><linearGradient id="saRingG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF751F"/><stop offset="1" stop-color="#8E7CF0"/></linearGradient></defs>
+    <circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--surface-2)" stroke-width="15"/>
+    ${p>0?`<circle cx="75" cy="75" r="${R}" fill="none" stroke="url(#saRingG)" stroke-width="15" stroke-linecap="round" stroke-dasharray="${(C*p/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 75 75)"/>`:""}</svg>`;
 }
+const SA_ICO = {
+  hrv:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>`,
+  fc:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`,
+  sono:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>`,
+  relogio:`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3.5"/><path d="M9 6l.8-3h4.4l.8 3M9 18l.8 3h4.4l.8-3M12 9.5V12l1.6 1.2"/></svg>`
+};
 function saHoje(){
   const b=saBase(), p=saProntidao(b);
   const nivel = p==null?null:p>=75?["ok","Pronto para treinar forte"]:p>=55?["warn","Treino moderado"]:["warn","Dia de pegar leve"];
   const u = SA.treinos[0];
-  return `<div class="sacard">
-      <div class="sarow"><div><h3 class="sah3">Prontidão de hoje</h3><div class="sabig">${p==null?"–":p}<span>/100</span></div>
-      ${nivel?`<span class="sapill ${nivel[0]}">${nivel[1]}</span>`:""}</div>${p!=null?saAnel(p):""}</div>
+  return `<div class="sacard sahero">
+      <h3 class="sah3">Prontidão de hoje</h3>
+      <div class="saringbox">${saAnel(p||0)}<div class="saringtxt"><b>${p==null?"–":p}</b><small>de 100</small></div></div>
+      ${nivel?`<span class="sapill ${nivel[0]}">${nivel[1]}</span>`:""}
       <div class="sagrid3">
-        <div class="sastat"><small>HRV</small><b>${saFmt(b.hrv&&b.hrv.v)}<span>ms</span></b><small>média ${saFmt(b.hrvBase)}</small></div>
-        <div class="sastat"><small>FC repouso</small><b>${saFmt(b.fcr&&b.fcr.v)}<span>bpm</span></b><small>média ${saFmt(b.fcrBase)}</small></div>
-        <div class="sastat"><small>Sono</small><b>${saHm(b.sono&&b.sono.v)}</b><small>${b.sono?saLabel(b.sono.dia):"sem registro"}</small></div>
+        <div class="sastat"><i class="saic">${SA_ICO.hrv}</i><small>HRV</small><b>${saFmt(b.hrv&&b.hrv.v)}<span>ms</span></b><small>média ${saFmt(b.hrvBase)}</small></div>
+        <div class="sastat"><i class="saic">${SA_ICO.fc}</i><small>FC repouso</small><b>${saFmt(b.fcr&&b.fcr.v)}<span>bpm</span></b><small>média ${saFmt(b.fcrBase)}</small></div>
+        <div class="sastat"><i class="saic">${SA_ICO.sono}</i><small>Sono</small><b>${saHm(b.sono&&b.sono.v)}</b><small>${b.sono?saLabel(b.sono.dia):"sem registro"}</small></div>
       </div>
     </div>
     <div class="sacard saia"><h3 class="sah3" style="color:var(--accent)">O que fazer hoje</h3><p>${esc(saSugestao(p,b)||"Use o relógio para dormir e treinar por alguns dias e a sugestão aparece aqui.")}</p></div>
@@ -3821,13 +3919,13 @@ function saGauge(nome, val, un, faixa, casas=1){
   const [b,c]=faixa, a=Math.min(val,b-(c-b)*0.6), d=Math.max(val,c+(c-b)*0.6), pos=Math.max(0,Math.min(100,(val-a)/(d-a)*100));
   const st = val<b?["warn","Abaixo"]:val>c?["warn","Acima"]:["ok","Normal"];
   return `<div class="sagauge"><div class="sarow"><span>${nome}</span><span><b>${saFmt(val,casas)}</b> <span class="note">${un}</span> <span class="sapill ${st[0]} sm">${st[1]}</span></span></div>
-    <div class="sagbar"><span style="flex:${b-a};background:#3a3a3a"></span><span style="flex:${c-b};background:rgba(95,208,143,.55)"></span><span style="flex:${d-c};background:#3a3a3a"></span><i style="left:calc(${pos}% - 2px)"></i></div>
+    <div class="sagbar"><span style="flex:${b-a};background:var(--surface-2)"></span><span style="flex:${c-b};background:rgba(95,208,143,.55)"></span><span style="flex:${d-c};background:var(--surface-2)"></span><i style="left:calc(${pos}% - 2px)"></i></div>
     <div class="sarow note"><span>${saFmt(a,casas)}</span><span>normal ${saFmt(b,casas)} a ${saFmt(c,casas)}</span><span>${saFmt(d,casas)}</span></div></div>`;
 }
 function saCorpoSeg(seg, titulo){
   if(!seg) return "";
   const mx=Math.max(...Object.values(seg).filter(v=>v!=null))||1, op=k=>(0.25+0.75*(seg[k]||0)/mx).toFixed(2);
-  const fig=`<svg viewBox="0 0 100 180" class="safig" role="img" aria-label="${titulo} por segmento"><circle cx="50" cy="16" r="11" fill="#3a3a3a"/>
+  const fig=`<svg viewBox="0 0 100 180" class="safig" role="img" aria-label="${titulo} por segmento"><circle cx="50" cy="16" r="11" fill="var(--surface-2)"/>
     <rect x="32" y="31" width="36" height="62" rx="10" fill="var(--accent)" opacity="${op("tr")}"/><rect x="16" y="33" width="13" height="58" rx="6.5" fill="var(--accent)" opacity="${op("bd")}"/>
     <rect x="71" y="33" width="13" height="58" rx="6.5" fill="var(--accent)" opacity="${op("be")}"/><rect x="33" y="97" width="15" height="78" rx="7.5" fill="var(--accent)" opacity="${op("pd")}"/>
     <rect x="52" y="97" width="15" height="78" rx="7.5" fill="var(--accent)" opacity="${op("pe")}"/></svg>`;
@@ -3980,11 +4078,23 @@ function renderSaude(){
   const tab = ui.saTab||"hoje";
   const abas = `<div class="satabs" role="tablist">${SA_TABS.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-sa="tab" data-v="${k}">${n}</button>`).join("")}</div>`;
   if(!relNativo()) return `<div class="sa">${abas}<p class="relp">Os dados do Apple Watch aparecem no app MontAI do iPhone.</p></div>`;
-  if(!REL.on) return `<div class="sa">${abas}<p class="relp">Conecte o Apple Watch na tela Hoje para ver seus dados aqui.</p><button class="primary" data-rel="conectar">Conectar Apple Watch</button></div>`;
+  if(!REL.on) return `<div class="sa"><div class="sacard savazio">
+      <i class="savzico">${SA_ICO.relogio}</i>
+      <h2>Conecte seu Apple Watch</h2>
+      <p class="relp">Com o relógio conectado, esta aba mostra:</p>
+      <ul class="salist">
+        <li><b>Prontidão</b><span>se hoje dá para treinar forte, pela HRV, FC de repouso e sono</span></li>
+        <li><b>Treinos</b><span>frequência cardíaca minuto a minuto, zonas e recuperação</span></li>
+        <li><b>Corpo</b><span>peso, gordura, bioimpedância e VO₂ máx</span></li>
+        <li><b>Recuperação</b><span>HRV, FC de repouso e sono dos últimos 60 dias</span></li>
+      </ul>
+      <button class="primary pbtn" data-rel="conectar">Conectar Apple Watch</button>
+      ${SA_DEMO?`<p class="note sademonote">Prévia de teste: ao tocar em conectar, aparecem dados de exemplo, não os do seu relógio.</p>`:""}
+    </div></div>`;
   if(!SA.at) return `<div class="sa">${abas}<p class="relp">${SA.erro?`Não consegui ler o app Saúde: ${esc(SA.erro)}`:"Lendo o app Saúde…"}</p>${SA.erro?`<button class="sec" data-sa="atualizar">Tentar de novo</button>`:""}</div>`;
   const corpo = tab==="hoje"?saHoje():tab==="treinos"?saTreinos():tab==="corpo"?saCorpo():saRec();
   return `<div class="sa">${abas}
-    <p class="sasync"><span class="sadot"></span>Dados do app Saúde até ${saHora(SA.at)}<button class="linkbtn" data-sa="atualizar">${SA.carregando?"Atualizando…":"Atualizar"}</button></p>
+    ${SA_DEMO?`<p class="sasync"><span class="sademo">Dados de exemplo</span>Prévia de teste, não são do seu relógio</p>`:`<p class="sasync"><span class="sadot"></span>Dados do app Saúde até ${saHora(SA.at)}<button class="linkbtn" data-sa="atualizar">${SA.carregando?"Atualizando…":"Atualizar"}</button></p>`}
     ${corpo}</div>`;
 }
 function saTip(el){
