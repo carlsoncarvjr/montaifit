@@ -2213,6 +2213,9 @@ const DEFAULT_CFG = {goal:"hip", days:4, level:"int", time:"60", equip:"full", e
 // Perfis locais e treino do personal: só valem no claude.ai (#perfil). O montar-site.sh troca este bloco
 // inteiro por objetos vazios, para o site e o app de iPhone não levarem nomes nem treinos de ninguém.
 const PROFILES = {}; const HOJE = {};
+// Só para a prévia de teste (rawcdn.githack.com): um perfil local para abrir o app sem login.
+// Não vale no site, no iPhone nem no claude.ai. Tirar antes de juntar no main.
+if(/(^|\.)githack\.com$/.test(location.hostname) && !(window.claude && window.claude.use)) PROFILES.teste = {nome:"Teste", cfg:{}};
 let profile = null;
 let state = {cfg:{...DEFAULT_CFG}, plan:null, history:[], session:null, view:"plano", day:0};
 const lsKey = p=>p==="carlson" ? "montador-treino-v1" : "montador-treino-v1:"+p;
