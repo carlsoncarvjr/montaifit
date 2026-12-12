@@ -332,6 +332,20 @@ html,body,button,a,input,select,textarea{touch-action:manipulation}
 .alts{background:var(--surface-2);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:10px}
 .alts .note{margin:0}
 .mswapbtn{width:100%;margin:4px 0 8px}
+/* Bi-set e superset */
+.mlinkbtn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.mlinkbtn svg,.mghead svg,.pgtag svg,.ngrupo svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mgrupo{display:flex;flex-direction:column;gap:6px;border-left:3px solid var(--accent);border-radius:16px;padding:8px;background:var(--accent-soft)}
+.mghead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:2px 8px 4px;color:var(--accent)}
+.mghead b{font-weight:800}
+.mghead span{color:var(--muted);font-size:.85rem;flex-basis:100%}
+.pgrupo{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:6px;font-size:.9rem;color:var(--muted)}
+.pgrupo b{color:var(--fg)}
+.pgtag{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--accent);font-weight:700;border-radius:999px;padding:3px 10px}
+.pgjunto{flex-basis:100%;display:flex;align-items:center;gap:6px;color:var(--fg);animation:desfz 5s linear both}
+.pgjunto svg{width:16px;height:16px}
+.pgjunto .linkbtn{color:var(--accent);font-weight:800;padding:4px 6px}
+.ngrupo{display:flex!important;align-items:center;gap:6px;margin-top:2px;color:var(--accent)!important;font-size:.85rem}
 .altgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .alt{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;font-size:.88rem}
 .alt canvas{width:100%;aspect-ratio:160/130;background:var(--surface-2);border-radius:6px;display:block}
@@ -2733,9 +2747,14 @@ function registrarSerie(semCarga){
   S.lastReg = {ei:p.ei, si:p.si, t:Date.now()};
   (S.regs = S.regs||[]).push({ei:p.ei, si:p.si}); if(S.regs.length>60) S.regs.shift();
   st.done = true; delete st.t; S.sheet = null; S.confirmCancel = false;
-  if(en.sets.every(x=>x.done)) S.cur = null;
+  let gr = proximoNoGrupo(S, p.ei);
+  if(S.voltar!=null){ const [a, b] = grupoDe(S.entries, p.ei); if(S.voltar>=a && S.voltar<=b) delete S.voltar; else gr = null; }
+  if(gr) S.cur = gr.ei;
+  else if(en.sets.every(x=>x.done)) S.cur = null;
   if(S.voltar!=null){ const v = S.entries[S.voltar]; if(v && v.sets.some(x=>!x.done)) S.cur = S.voltar; delete S.voltar; }
-  if(pos(S)){ const sec = restSec(en); S.phase = "rest"; S.restTotal = sec; S.restUntil = Date.now()+sec*1000; ensureTick(); }
+  S.junto = gr && gr.junto ? {ei:p.ei, t:Date.now()} : null;
+  if(S.junto && pos(S)){ S.phase = "set"; stopTimer(); }   // bi-set/superset: vai direto para o próximo, sem descanso
+  else if(pos(S)){ const sec = restSec(gr && gr.rest || en); S.phase = "rest"; S.restTotal = sec; S.restUntil = Date.now()+sec*1000; ensureTick(); }
   else { S.phase = "done"; S.review = true; stopTimer(); }
   save(); render();
 }
@@ -2952,18 +2971,25 @@ function renderMine(){
     <label class="namefield"><input id="mname" value="${esc(m.name)}" placeholder="Nome do treino" data-act="mname" aria-label="Nome do treino (toque para editar)" autocomplete="off" enterkeyhint="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></label>
     ${m.items.length ? mineSummary(m.items) : `<div class="mempty"><p>Escolha por onde começar. Você pode juntar quantos músculos quiser.</p><div class="chips">${Object.entries(GROUPS).map(([g,l])=>`<button class="chip" data-act="opencatg" data-g="${g}">${l}</button>`).join("")}</div></div>`}
     ${m.nota?`<div class="ianota"><b>${m.ia?"Por que este treino":"Nota do treino"}</b><p>${esc(m.nota)}</p></div>`:""}
-    <div class="mylist">${m.items.map((it,i)=>{ const open = ui.editIdx===i; return `<div class="mrow${open?" open":""}">
+    <div class="mylist">${m.items.map((it,i)=>{ const open = ui.editIdx===i, [ga, gb] = grupoDe(m.items, i), emGrupo = ga!==gb, ultimo = i===m.items.length-1;
+      const direto = m.items[i+1] && m.items[i+1].liga;
+      const row = `<div class="mrow${open?" open":""}">
       <button class="mhead" data-act="medit" data-i="${i}" aria-expanded="${open}"><canvas class="anim thumb" data-ex="${it.id}" data-off="${i*500}" aria-hidden="true"></canvas>
-        <span class="mt"><b>${esc(BY[it.id]?.name||it.id)}</b><small>${BY[it.id]?GROUPS[BY[it.id].g]+" · ":""}${esc(it.sets)} × ${esc(it.reps)} · ${esc(it.rest)}</small></span><span class="dots" aria-hidden="true">⋯</span></button>
+        <span class="mt"><b>${esc(BY[it.id]?.name||it.id)}</b><small>${BY[it.id]?GROUPS[BY[it.id].g]+" · ":""}${esc(it.sets)} × ${esc(it.reps)} · ${direto?"sem descanso":esc(it.rest)}</small></span><span class="dots" aria-hidden="true">⋯</span></button>
       ${open?`<div class="medit">
         <div class="mfield"><span>Séries</span><div class="mstp"><button class="sq" data-act="mstep" data-i="${i}" data-d="-1" aria-label="Menos séries">−</button><b>${esc(it.sets)}</b><button class="sq" data-act="mstep" data-i="${i}" data-d="1" aria-label="Mais séries">+</button></div></div>
         <div class="mfield"><span>Repetições</span><input class="mrep" data-act="mreps" data-i="${i}" value="${esc(it.reps)}" aria-label="Faixa de repetições" autocomplete="off"></div>
-        <div class="mfield col"><span>Descanso</span><div class="chips">${RESTS.map(r=>`<button class="chip" data-act="mrest" data-i="${i}" data-v="${r}" aria-pressed="${it.rest===r}">${r}</button>`).join("")}</div></div>
+        <div class="mfield col"><span>${emGrupo?"Descanso depois da rodada":"Descanso"}</span><div class="chips">${RESTS.map(r=>`<button class="chip" data-act="mrest" data-i="${i}" data-v="${r}" aria-pressed="${it.rest===r}">${r}</button>`).join("")}</div></div>
+        ${ultimo?"":`<button class="sec mlinkbtn" data-act="mlink" data-i="${i}">${ICO_LINK} ${direto?"Separar do próximo exercício":`Juntar com o próximo (${BY[it.id] && BY[m.items[i+1].id] && BY[it.id].g===BY[m.items[i+1].id].g ? "bi-set" : "superset"})`}</button>`}
         <button class="sec mswapbtn" data-act="mswapopen" data-i="${i}" aria-expanded="${ui.swapOpen===i}">Não gostei, trocar por parecido</button>
         ${ui.swapOpen===i?`<div class="alts">${simGrid(similar(it.id, m.items.map(x=>x.id)), id=>`<button class="primary" data-act="mswap" data-i="${i}" data-id="${id}">Trocar</button>`)}</div>`:""}
         <div class="mmove"><button class="sec" data-act="mmove" data-i="${i}" data-d="-1" ${i===0?"disabled":""}>${ICO.arrowUp} Subir</button><button class="sec" data-act="mmove" data-i="${i}" data-d="1" ${i===m.items.length-1?"disabled":""}>${ICO.arrowDown} Descer</button><button class="sec danger" data-act="mdel" data-i="${i}">Remover</button></div>
       </div>`:""}
-    </div>`;}).join("")}</div>
+    </div>`;
+      if(!emGrupo) return row;
+      const head = i===ga ? `<div class="mgrupo"><div class="mghead">${ICO_LINK}<b>${nomeGrupo(m.items, ga, gb)}</b><span>sem descanso entre os exercícios · ${esc(m.items[gb].rest)} depois da rodada</span></div>` : "";
+      return head + row + (i===gb ? `</div>` : "");
+    }).join("")}</div>
     ${renderBuildTips(m.items)}
     <button class="addex" data-act="opencat"><span aria-hidden="true">+</span> ${m.items.length?"Adicionar exercícios":"Escolher exercícios"}</button>
     ${m.items.length?`<div class="savebar"><button class="primary pbtn" data-act="hojemine" aria-label="Usar como treino de hoje">Treinar hoje</button><button class="sec pbtn" data-act="savemine">Só salvar</button></div>`:""}
@@ -3011,7 +3037,7 @@ function renderProgress(){
   </section>`;
 }
 // resumo do treino montado: quantidade, tempo estimado e séries por músculo
-const minDoTreino = items=>Math.max(1, Math.round(items.reduce((a,it)=>a+(+it.sets||0)*(40+restOf(it.rest)),0)/60));
+const minDoTreino = items=>Math.max(1, Math.round(items.reduce((a,it,i)=>a+(+it.sets||0)*(40+(items[i+1] && items[i+1].liga ? 0 : restOf(it.rest))),0)/60));
 const restOf = r=>{ const n = parseFloat(String(r).replace(",",".")); return /min/.test(r) ? n*60 : (n||60); };
 function mineSummary(items){
   const sets = items.reduce((a,it)=>a+(+it.sets||0),0);
@@ -3074,7 +3100,7 @@ function renderCatalog(){
 function startMine(id){
   const m = state.mine.find(x=>x.id===id); if(!m || !m.items.length) return;
   abrirSessao({day:-1, mineId:m.id, custom:{name:m.name, type:"Meu treino", items:m.items},
-    started:new Date().toISOString(), entries:m.items.map(it=>({id:it.id, rest:it.rest, reps:it.reps, target:`${it.sets} × ${it.reps}`, sets:freshSets(it.id, it.reps, +it.sets)}))});
+    started:new Date().toISOString(), entries:m.items.map(it=>({id:it.id, rest:it.rest, reps:it.reps, target:`${it.sets} × ${it.reps}`, sets:freshSets(it.id, it.reps, +it.sets), ...ligaDe(it)}))});
 }
 function renderPlanSug(){
   const p = state.plan; if(state.day>=p.days.length) state.day=0;
@@ -4053,6 +4079,26 @@ function wgEnviar(){
 if(rwPonte()){ rwPonte().addListener("acao", d=>rwAcao(d && d.acao)); setTimeout(()=>{ rwEnviar(true); try{ wgEnviar(); }catch(e){} }, 1500); }
 
 // ---------- Execução: posição atual, valores já preenchidos ----------
+// ---------- Bi-set e superset ----------
+// Um item com liga:true fica junto do item de cima: os exercícios do grupo são feitos em sequência,
+// sem descanso entre eles, e o descanso vem no fim da rodada (o do último exercício do grupo).
+// Mesmo grupo muscular = bi-set; grupos diferentes = superset; 3 = tri-set; 4 ou mais = circuito.
+function grupoDe(lista, i){ let a = i, b = i; while(a>0 && lista[a] && lista[a].liga) a--; while(b+1<lista.length && lista[b+1].liga) b++; return [a, b]; }
+function nomeGrupo(lista, a, b){
+  const n = b-a+1; if(n>=4) return "Circuito"; if(n===3) return "Tri-set";
+  const g1 = BY[lista[a].id]?.g, g2 = BY[lista[b].id]?.g; return g1 && g1===g2 ? "Bi-set" : "Superset";
+}
+const ligaDe = it=>it && it.liga ? {liga:true} : {};
+// Depois de registrar uma série de um exercício em grupo: o próximo do grupo que ainda não fez esta rodada
+// (sem descanso) ou, no fim da rodada, o primeiro do grupo que ainda tem série (com descanso).
+function proximoNoGrupo(S, ei){
+  const [a, b] = grupoDe(S.entries, ei); if(a===b) return null;
+  const feitas = S.entries[ei].sets.filter(x=>x.done).length, n = b-a+1;
+  for(let k=1;k<n;k++){ const j = a + (ei-a+k)%n, o = S.entries[j];
+    if(o.sets.some(x=>!x.done) && o.sets.filter(x=>x.done).length < feitas) return {ei:j, junto:true}; }
+  for(let j=a;j<=b;j++) if(S.entries[j].sets.some(x=>!x.done)) return {ei:j, junto:false, rest:S.entries[b]};
+  return {ei:null, junto:false, rest:S.entries[b]};
+}
 function pos(s){
   let ei = (s.cur!=null && s.entries[s.cur] && s.entries[s.cur].sets.some(x=>!x.done)) ? s.cur : s.entries.findIndex(en=>en.sets.some(x=>!x.done));
   if(ei<0) return null;
@@ -4119,6 +4165,7 @@ function renderSet(s, p){
     <div class="phead">
     ${topBar(s, `Série ${p.si+1} de ${en.sets.length}`, segsFor(en, p.si))}
     <h2 class="pname">${esc(e.name)}</h2>
+    ${grupoSet(s, p)}
     </div>
     <div class="pvis"><canvas class="anim" data-ex="${en.id}" aria-label="Demonstração: ${esc(e.name)}"></canvas></div>
     ${ultima?`<p class="pultima">Última vez: <b>${ultima}</b></p>`:""}
@@ -4142,6 +4189,16 @@ function renderSet(s, p){
   </div>`;
 }
 
+// Exercício em bi-set/superset: diz o tipo, a posição no grupo e o que vem depois (direto ou descanso).
+function grupoSet(s, p){
+  const [a, b] = grupoDe(s.entries, p.ei); if(a===b) return "";
+  const nm = nomeGrupo(s.entries, a, b), J = s.junto, dt = J ? Date.now()-J.t : 1e9;
+  const prox = (()=>{ const feitas = s.entries[p.ei].sets.filter(x=>x.done).length + 1, n = b-a+1;
+    for(let k=1;k<n;k++){ const j = a + (p.ei-a+k)%n, o = s.entries[j]; if(o.sets.some(x=>!x.done) && o.sets.filter(x=>x.done).length < feitas) return o; } return null; })();
+  return `<div class="pgrupo"><span class="pgtag">${ICO_LINK}${nm} · ${p.ei-a+1} de ${b-a+1}</span><span>${prox ? `Depois, sem descanso: <b>${esc(BY[prox.id].name)}</b>` : "Depois: descanso"}</span>
+    ${J && dt < DESFAZER_MS && s.entries[J.ei] ? `<span class="pgjunto" role="status" style="animation-delay:-${dt}ms">${ICO.check} ${esc(BY[s.entries[J.ei].id].name)}: série registrada <button class="linkbtn" data-act="desfazer">Desfazer</button></span>` : ""}</div>`;
+}
+const ICO_LINK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>`;
 const DESFAZER_MS = 5000;
 function renderRest(s, p){
   const en = s.entries[p.ei], e = BY[en.id], st = draft(en, p.si);
@@ -4161,7 +4218,7 @@ function renderRest(s, p){
     <div class="rbtns"><button class="sec" data-act="rest15">+15 s</button><button class="sec" data-act="restskip">Pular</button></div>
     <div class="nextcard"><div class="nexthead"><div class="eyebrow">A seguir</div><button class="metabtn" data-act="sheet" data-s="ficha">${ICO.swap} Fazer outro</button></div>
       <div class="nrow"><canvas class="anim thumb" data-ex="${en.id}" aria-hidden="true"></canvas>
-      <div><b>${esc(e.name)}</b><span>Série ${p.si+1} de ${en.sets.length}${st.kg?` · ${esc(st.kg)} kg`:""} × ${esc(st.reps)}</span></div></div></div>
+      <div><b>${esc(e.name)}</b><span>Série ${p.si+1} de ${en.sets.length}${st.kg?` · ${esc(st.kg)} kg`:""} × ${esc(st.reps)}</span>${(()=>{ const [a,b] = grupoDe(s.entries, p.ei); return a===b ? "" : `<span class="ngrupo">${ICO_LINK}${nomeGrupo(s.entries,a,b)} com ${s.entries.slice(a,b+1).filter((x,k)=>a+k!==p.ei).map(x=>esc(BY[x.id].name)).join(" e ")}</span>`; })()}</div></div></div>
     ${renderSheet(s, p)}
   </div>`;
 }
@@ -4179,7 +4236,7 @@ function renderSheet(s, p){
     <button class="sheetbtn" data-act="phome">Ir para a tela Hoje (o treino continua)</button>
     <button class="sheetbtn" data-act="sheet" data-s="end">Encerrar treino</button>`;
   else if(s.sheet==="ficha") body = `<h3>Qual exercício agora?</h3><p class="note">Faça na ordem que quiser. O que ficar para trás continua na lista.</p><div class="fichalist">${s.entries.map((en,ei)=>{ const dn = en.sets.filter(x=>x.done).length, all = dn===en.sets.length, cur = ei===p.ei;
-      return `<button class="sheetbtn frow${cur?" on":""}" data-act="jump" data-e="${ei}" ${all?"disabled":""}><canvas class="anim thumb" data-ex="${en.id}" data-off="${ei*300}" aria-hidden="true"></canvas><span class="mt"><b>${esc(BY[en.id].name)}</b><small>${all?"Feito":cur?`Agora · ${dn} de ${en.sets.length} séries`:dn?`${dn} de ${en.sets.length} séries`:`${en.sets.length} séries`}</small></span>${all?ICO.check:""}</button>`;}).join("")}</div>`;
+      return `<button class="sheetbtn frow${cur?" on":""}" data-act="jump" data-e="${ei}" ${all?"disabled":""}><canvas class="anim thumb" data-ex="${en.id}" data-off="${ei*300}" aria-hidden="true"></canvas><span class="mt"><b>${esc(BY[en.id].name)}</b><small>${(()=>{ const [a,b] = grupoDe(s.entries, ei); return a===b ? "" : nomeGrupo(s.entries,a,b)+" · "; })()}${all?"Feito":cur?`Agora · ${dn} de ${en.sets.length} séries`:dn?`${dn} de ${en.sets.length} séries`:`${en.sets.length} séries`}</small></span>${all?ICO.check:""}</button>`;}).join("")}</div>`;
   else if(s.sheet==="busy") body = `<h3>Trocar só hoje</h3>${renderAlts(s.entries[p.ei], s)}`;
   else if(s.sheet==="plates") body = renderPlateCalc(s.entries[p.ei], draft(s.entries[p.ei], p.si));
   else if(s.sheet==="duvida") body = renderDuvida(s.entries[p.ei]);
@@ -5042,12 +5099,25 @@ view.addEventListener("click", e=>{
     for(const id of ui.cat.sel){ const d = BY[id].comp ? dose.c : dose.i; ui.draft.items.push({id, sets:d[0], reps:d[1], rest:d[2]}); }
     ui.cat = null; ui.editIdx = null; render(); return; }
   if(act==="medit"){ const i = +b.dataset.i; ui.editIdx = ui.editIdx===i ? null : i; ui.swapOpen = null; render(); return; }
-  if(act==="mstep"){ const it = ui.draft.items[+b.dataset.i]; it.sets = Math.max(1, Math.min(10, (+it.sets||1) + (+b.dataset.d))); render(); return; }
-  if(act==="mrest"){ ui.draft.items[+b.dataset.i].rest = b.dataset.v; render(); return; }
-  if(act==="mmove"){ const i = +b.dataset.i, j = i + (+b.dataset.d), a = ui.draft.items; if(j<0||j>=a.length) return; [a[i],a[j]] = [a[j],a[i]]; ui.editIdx = j; render(); return; }
+  // No bi-set/superset as séries (rodadas) e o descanso valem para o grupo todo.
+  if(act==="mstep"){ const a = ui.draft.items, i = +b.dataset.i, v = Math.max(1, Math.min(10, (+a[i].sets||1) + (+b.dataset.d))), [ga, gb] = grupoDe(a, i); for(let k=ga;k<=gb;k++) a[k].sets = v; render(); return; }
+  if(act==="mrest"){ const a = ui.draft.items, [ga, gb] = grupoDe(a, +b.dataset.i); for(let k=ga;k<=gb;k++) a[k].rest = b.dataset.v; render(); return; }
+  if(act==="mlink"){ const a = ui.draft.items, i = +b.dataset.i, nx = a[i+1]; if(!nx) return;
+    if(nx.liga) delete nx.liga;
+    else { const [ga] = grupoDe(a, i), [, nb] = grupoDe(a, i+1); nx.liga = true; for(let k=ga;k<=nb;k++){ a[k].sets = a[i].sets; a[k].rest = a[nb].rest; }
+      track("biset_criado", {tamanho:nb-ga+1}); }
+    render(); return; }
+  if(act==="mmove"){ const a = ui.draft.items, i = +b.dataset.i, d = +b.dataset.d, j = i + d; if(j<0||j>=a.length) return;
+    const [ga, gb] = grupoDe(a, i);
+    if(ga!==gb && j>=ga && j<=gb){ const li = !!a[i].liga, lj = !!a[j].liga; [a[i],a[j]] = [a[j],a[i]]; if(li) a[i].liga = true; else delete a[i].liga; if(lj) a[j].liga = true; else delete a[j].liga; ui.editIdx = j; render(); return; }
+    // Fora do grupo: o grupo inteiro (ou o exercício sozinho) passa pelo bloco vizinho.
+    const L = gb-ga+1, bloco = a.splice(ga, L);
+    if(d<0){ const [pa] = grupoDe(a, ga-1); a.splice(pa, 0, ...bloco); ui.editIdx = pa + (i-ga); }
+    else { const [, nb] = grupoDe(a, ga); a.splice(nb+1, 0, ...bloco); ui.editIdx = nb+1 + (i-ga); }
+    render(); return; }
   if(act==="mswapopen"){ const i = +b.dataset.i; ui.swapOpen = ui.swapOpen===i ? null : i; render(); return; }
   if(act==="mswap"){ const it = ui.draft.items[+b.dataset.i]; dislike(it.id); it.id = b.dataset.id; ui.swapOpen = null; render(); return; }
-  if(act==="mdel"){ ui.draft.items.splice(+b.dataset.i,1); ui.editIdx = null; render(); return; }
+  if(act==="mdel"){ const a = ui.draft.items, i = +b.dataset.i; if(!a[i].liga && a[i+1]) delete a[i+1].liga; a.splice(i,1); if(a[0]) delete a[0].liga; ui.editIdx = null; render(); return; }
   if(act==="savemine"){ const m = JSON.parse(JSON.stringify(ui.draft)), aviso = fecharNome(m);
     const k = state.mine.findIndex(x=>x.id===m.id); if(k>=0) state.mine[k] = m; else state.mine.push(m);   // só substitui o treino de mesmo id
     ui.planSub = null; ui.draft = null; ui.editIdx = null; save(); render(); window.scrollTo({top:0}); if(aviso) toast(aviso, 4000); return; }
@@ -5295,13 +5365,13 @@ function startSug(){
   const sg = state.sug; if(!sg) return;
   abrirSessao({day:-1, sugId:sg.id, custom:{name:sg.titulo||"Treino de hoje", type:"do seu personal", items:sg.itens},
     started:new Date().toISOString(), entries:sg.itens.map(it=>({
-      id:it.id, rest:it.rest||"90s", reps:it.reps, target:`${it.sets} × ${it.reps}`, sets:freshSets(it.id, it.reps, +it.sets)
+      id:it.id, rest:it.rest||"90s", reps:it.reps, target:`${it.sets} × ${it.reps}`, sets:freshSets(it.id, it.reps, +it.sets), ...ligaDe(it)
     }))});
 }
 function startSession(i){
   const d = state.plan.days[i]; if(!d) return;
   abrirSessao({day:i, started:new Date().toISOString(), entries:d.items.map(it=>({
-    id:it.id, rest:it.rest, reps:it.reps, target:`${it.sets} × ${it.reps}`, sets:freshSets(it.id, it.reps, +it.sets)
+    id:it.id, rest:it.rest, reps:it.reps, target:`${it.sets} × ${it.reps}`, sets:freshSets(it.id, it.reps, +it.sets), ...ligaDe(it)
   }))});
 }
 // Ponto único para começar um treino. Treino aberto com série feita nunca some sem a pessoa escolher:
