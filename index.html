@@ -776,6 +776,17 @@ label.f,.row .grp,.exbtn small,.card .meta2{text-transform:none;letter-spacing:0
 .llegal{text-align:center;margin:2px 0 0;font-size:.82rem}
 .llegal a,.pflegal a{color:var(--fg);text-decoration:underline;text-underline-offset:2px}
 .pflegal{align-self:center;margin:0;color:var(--muted);font-size:.9rem;text-align:center}
+.lbbox{width:100%;display:flex;flex-direction:column;gap:10px;padding-bottom:4px}
+.lbbox .lbtog{border:none;background:none}
+.lbsw{position:relative;width:46px;height:28px;border-radius:14px;background:rgba(255,255,255,.18);transition:background .2s;flex:0 0 auto}
+.lbsw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.lbtog[aria-pressed="true"] .lbsw{background:var(--accent)}
+.lbtog[aria-pressed="true"] .lbsw::after{transform:translateX(18px)}
+.lbdias{margin:0 12px}
+.lbdias button{padding:9px 0;font-size:.85rem}
+.lbhora{display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-weight:600}
+.lbhora input{flex:0 0 auto;width:auto;min-width:96px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:6px 10px;color:var(--fg);font:inherit;color-scheme:dark}
+.lbnote{margin:0 16px 8px;font-size:.85rem}
 .pfsec{align-self:flex-start;margin:6px 0 -4px 4px;color:var(--muted);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .pfdel{width:100%;display:flex;flex-direction:column;gap:12px}
 .pfdel h3{margin:4px 0 0;font-size:1.25rem}
@@ -2159,7 +2170,7 @@ function snapshot(){ const {cfg,plan,history,session,savedAt,playlist,mine,hojeP
 const ui = {list:false, nota:false, pledit:false, min:false, planSub:null, draft:null, editIdx:null, cat:null, hopen:null};
 const hhmm = ()=>new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
 function save(now){
-  setTimeout(()=>{ try{ rwEnviar(); }catch(e){} try{ wgEnviar(); }catch(e){} try{ ntDescanso(); }catch(e){} }, 0);   // avisa o Apple Watch e os widgets (só no app do iPhone)
+  setTimeout(()=>{ try{ rwEnviar(); }catch(e){} try{ wgEnviar(); }catch(e){} try{ ntDescanso(); }catch(e){} try{ ntLembretes(); }catch(e){} }, 0);   // avisa o Apple Watch e os widgets (só no app do iPhone)
   if(!profile) return;
   state.savedAt = Date.now();
   try{ localStorage.setItem(lsKey(profile), JSON.stringify(snapshot())); lsOk = true; }catch(e){ lsOk = false; }
@@ -3935,6 +3946,7 @@ document.addEventListener("click", e=>{
 });
 // Volta para o app: atualiza os dados do relógio (e os widgets) se faz mais de 10 minutos.
 document.addEventListener("visibilitychange", ()=>{
+  if(document.visibilityState==="visible") setTimeout(()=>{ try{ ntLembretes(); }catch(e){} }, 0);   // refaz os lembretes com a semana de hoje
   if(document.visibilityState!=="visible" || !relNativo() || !REL.on) return;
   if(Date.now()-(REL.at||0) > 10*60000){ REL.at=Date.now(); relCarregar(); }
   if(state.view==="saude" && Date.now()-SA.at > 10*60000) saCarregar();
@@ -3956,6 +3968,75 @@ async function ntDescanso(){
     const e = rwEstado();
     await pg.schedule({notifications:[{id:7001, title:"Descanso acabou", body: e && e.exercicio ? `Série ${e.serie} de ${e.series} · ${e.exercicio}` : "Hora da próxima série.", schedule:{at:new Date(ate), allowWhileIdle:true}, sound:null}]});
   }catch(err){}
+}
+
+// ---------- Lembretes de treino (notificação local, só no app do iPhone) ----------
+// O usuário escolhe os dias da semana e o horário. A cada abertura do app e a cada treino salvo, os avisos dos
+// próximos 14 dias são refeitos com o estado atual da semana: semana com a meta batida não recebe mais aviso, dia
+// já treinado também não, e quando faltam tantos treinos quanto dias até domingo o aviso vira "não perca a sequência"
+// e passa a sair também nos dias fora da agenda (se nem treinando todo dia dá mais, volta a valer só a agenda) (só na semana atual, que é a única que o app conhece de verdade).
+const LB_ID0 = 7100, LB_N = 24, LB_DIAS = [[1,"Seg"],[2,"Ter"],[3,"Qua"],[4,"Qui"],[5,"Sex"],[6,"Sáb"],[0,"Dom"]];
+const LB_PADRAO = {2:[1,4], 3:[1,3,5], 4:[1,2,4,5], 5:[1,2,3,4,5], 6:[1,2,3,4,5,6]};   // suposição: dias espalhados na semana
+var LB_ULT = "";
+function lbCfg(){ const l = (state.cfg && state.cfg.lemb) || {}; const goal = Math.max(1, +state.cfg.days||3);
+  return {on:!!l.on, hora:/^\d\d:\d\d$/.test(l.hora||"") ? l.hora : "18:00", dias:Array.isArray(l.dias) && l.dias.length ? l.dias : (LB_PADRAO[goal]||LB_PADRAO[3])}; }
+function lbSet(p){ state.cfg.lemb = {...(state.cfg.lemb||{}), ...p}; }
+// Lista os avisos dos próximos 14 dias: [{at, title, body}].
+function lbPlano(agora){
+  const c = lbCfg(); if(!c.on || !state.plan) return [];
+  const [hh, mm] = c.hora.split(":").map(Number), w = weekStats(), semana0 = dayKey(weekStart(agora));
+  const treinouHoje = state.history.some(h=>dayKey(h.date)===dayKey(agora));
+  const atual = state.plan.days[suggestDay()], nomeHoje = atual ? atual.name : "";
+  const ultSemana = (()=>{ const x = weekStart(agora); x.setDate(x.getDate()-7); return x; })();
+  // sequência em jogo: semanas seguidas já cumpridas antes desta (a atual só conta quando a meta for batida)
+  const emJogo = w.done>=w.goal ? w.streak-1 : w.streak;
+  const out = [];
+  for(let i=0; i<14 && out.length<LB_N; i++){
+    const d = new Date(agora); d.setDate(d.getDate()+i); d.setHours(hh, mm, 0, 0);
+    if(d.getTime() <= agora.getTime()+60000) continue;
+    const estaSemana = dayKey(weekStart(d))===semana0, naAgenda = c.dias.includes(d.getDay());
+    if(estaSemana){
+      if(w.done>=w.goal) continue;                       // meta da semana batida: sem aviso
+      if(i===0 && treinouHoje) continue;                 // já treinou hoje
+      const faltam = w.goal - w.done, restam = 7 - ((d.getDay()+6)%7);   // dias de d até domingo, contando d
+      const risco = faltam===restam;                     // cada dia que sobra precisa de treino (se já não dá, a sequência está perdida e vale só a agenda)
+      if(!naAgenda && !risco) continue;
+      if(risco && emJogo>=1) out.push({at:d, title:"Não perca sua sequência", body: faltam===1
+        ? `Falta 1 treino para manter ${weeksTxt(emJogo)}. Hoje${restam>1?"":" é o último dia"}: ${nomeHoje}.`
+        : `Faltam ${faltam} treinos e restam ${restam} dias para manter ${weeksTxt(emJogo)}. Hoje: ${nomeHoje}.`});
+      else if(risco) out.push({at:d, title:"Ainda dá para bater a meta", body:`Faltam ${faltam} treino${faltam>1?"s":""} e restam ${restam} dia${restam>1?"s":""} nesta semana. Hoje: ${nomeHoje}.`});
+      else out.push({at:d, title:"Hora do treino", body:`Hoje é dia de ${nomeHoje}. ${w.done} de ${w.goal} treinos na semana.`});
+    } else if(naAgenda){
+      // semana que vem: o app ainda não sabe o que vai acontecer, então o aviso é neutro (refeito quando o app abre)
+      out.push({at:d, title:"Hora do treino", body:"Seu treino de hoje está pronto no MontAI."});
+    }
+  }
+  return out;
+}
+async function ntLembretes(pedirPermissao){
+  const pg = ntPlugin(); if(!pg || !profile) return;
+  const lista = lbPlano(new Date()), assin = JSON.stringify(lista);
+  if(assin===LB_ULT && !pedirPermissao) return;
+  LB_ULT = assin;
+  try{
+    await pg.cancel({notifications:Array.from({length:LB_N},(_,i)=>({id:LB_ID0+i}))});
+    if(!lista.length) return;
+    let p = await pg.checkPermissions();
+    if(p.display==="prompt" && pedirPermissao) p = await pg.requestPermissions();
+    if(p.display!=="granted"){ LB_ULT = ""; if(pedirPermissao){ ui.lbmsg = "As notificações estão desligadas para o MontAI. Ligue em Ajustes > Notificações > MontAI."; render(); } return; }
+    await pg.schedule({notifications:lista.map((n,i)=>({id:LB_ID0+i, title:n.title, body:n.body, schedule:{at:n.at, allowWhileIdle:true}}))});
+  }catch(err){ LB_ULT = ""; }
+}
+function renderLembretes(){
+  const c = lbCfg(), nat = !!ntPlugin();
+  return `<p class="pfsec">Lembretes de treino</p>
+    <div class="lbbox glassrow">
+      <button class="pfrow lbtog" data-act="lbon" aria-pressed="${c.on}"><span>Avisar nos dias de treino</span><span class="lbsw" aria-hidden="true"></span></button>
+      ${c.on ? `<div class="lbdias segs" role="group" aria-label="Dias do lembrete">${LB_DIAS.map(([v,l])=>`<button data-act="lbdia" data-v="${v}" aria-pressed="${c.dias.includes(v)}">${l}</button>`).join("")}</div>
+      <label class="lbhora"><span>Horário</span><input type="time" id="lbhora" data-act="lbhora" value="${c.hora}"></label>
+      <p class="note lbnote">${nat ? "Se faltar pouco para perder a sequência da semana, o aviso também sai nos outros dias." : "Os lembretes chegam pelo app MontAI do iPhone."}</p>` : ""}
+      ${ui.lbmsg ? `<p class="note lbnote" role="alert">${esc(ui.lbmsg)}</p>` : ""}
+    </div>`;
 }
 
 // ---------- App MontAI do Apple Watch: treino ao vivo no pulso (ponte RelogioPonte) ----------
@@ -4488,6 +4569,7 @@ function renderProfile(){
     <button class="pfrow glassrow" data-act="pfgoal"><span>Objetivo</span><span>${esc($("#cfgSum").textContent.split(" · ").slice(0,2).join(" · "))}</span></button>
     ${FB_ON ? `<button class="pfrow glassrow" data-act="pfout"><span>Sair da conta</span><span>${esc((fb.acc && fb.acc.email)||"")}</span></button>`
       : `<button class="pfrow glassrow" data-act="pfswitch"><span>Trocar de perfil</span>${ICO.right}</button>`}
+    ${renderLembretes()}
     ${FB_ON ? `<p class="pfsec">Privacidade</p>
       <button class="pfrow glassrow" data-act="cia" aria-label="${temConsent("ia")?"Revogar o uso da IA":"Permitir o uso da IA"}"><span>Recursos de IA</span><span>${temConsent("ia")?"Permitido · Revogar":"Desligado"}</span></button>
       <button class="pfrow glassrow" data-act="cvoz" aria-label="${temConsent("voz")?"Revogar a transcrição de voz":"Permitir a transcrição de voz"}"><span>Registrar falando</span><span>${temConsent("voz")?"Permitido · Revogar":"Desligado"}</span></button>` : ""}
@@ -4523,8 +4605,13 @@ over.addEventListener("click", e=>{
   else if(a==="pfphoto"){ $("#pffile").value = ""; $("#pffile").click(); }
   else if(a==="pfnophoto"){ delete state.perfil.foto; save(true); render(); }
   else if(a==="pfgoal"){ ui.prof = false; state.view = "objetivo"; Object.assign(ui,{planSub:null,draft:null,cat:null,editIdx:null}); render(); window.scrollTo({top:0}); }
+  else if(a==="lbon"){ const on = !lbCfg().on; lbSet({on}); ui.lbmsg = ""; save(); render(); if(on) ntLembretes(true); }
+  else if(a==="lbdia"){ const v = +b.dataset.v, d = lbCfg().dias.slice(), i = d.indexOf(v); if(i>=0){ if(d.length>1) d.splice(i,1); } else d.push(v); lbSet({dias:d.sort()}); save(); render(); }
   else if(a==="pfswitch"){ showChooser(); }
   else if(a==="pfout"){ if(!ui.outAsk){ ui.outAsk = true; b.firstElementChild.textContent = "Confirmar: sair da conta"; return; } ui.outAsk = false; signOutAcc(); }
+});
+over.addEventListener("change", e=>{
+  if(e.target.dataset.act==="lbhora" && /^\d\d:\d\d$/.test(e.target.value)){ lbSet({hora:e.target.value}); save(); }
 });
 over.addEventListener("input", e=>{
   if(e.target.dataset.act==="delconf" && ui.delConta){ ui.delConta.txt = e.target.value; const go = over.querySelector('[data-act="delgo"]'); if(go) go.disabled = ui.delConta.busy || e.target.value.trim().toUpperCase()!=="EXCLUIR"; return; }
@@ -4954,7 +5041,7 @@ function gerarPlano(cfg){
   state.novo = false;
   // As séries já feitas vão para o histórico antes de trocar o plano (guardarSessao usa o plano antigo para o nome do dia).
   if(state.session) guardarSessao();
-  state.cfg = {...cfg, avoid:(state.cfg&&state.cfg.avoid)||[], bars:(state.cfg&&state.cfg.bars)||{}}; state.plan = generate(state.cfg); state.planIA = null; state.session = null; state.day = 0;
+  state.cfg = {...cfg, avoid:(state.cfg&&state.cfg.avoid)||[], bars:(state.cfg&&state.cfg.bars)||{}, ...(state.cfg&&state.cfg.lemb?{lemb:state.cfg.lemb}:{})}; state.plan = generate(state.cfg); state.planIA = null; state.session = null; state.day = 0;
   state.hojePick = null;   // o Hoje mostra o primeiro treino do plano novo
   state.view = "treinar"; Object.assign(ui, {planSub:null, draft:null, cat:null, editIdx:null, list:false, min:false, onb:null, planoPronto:true, planoProntoAvisado:false});
   save(); render(); window.scrollTo({top:0});
