@@ -166,6 +166,20 @@ html,body,button,a,input,select,textarea{touch-action:manipulation}
 @media (min-width:820px){ :root{--tabbar-gap:14px} .tabbar{left:50%;right:auto;transform:translateX(-50%);width:480px} }
 .home{display:flex;flex-direction:column;gap:16px}
 .others2{display:flex;flex-direction:column;gap:10px}
+.kcal{display:flex;flex-direction:column;gap:10px}
+.kcal .othhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kcpill{font-size:11.5px;font-weight:600;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.kcpill.ok{color:var(--accent)}
+.kcbig{display:flex;align-items:baseline;gap:8px}
+.kcbig b{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.kcbig span{color:var(--muted);font-size:13px}
+.kcpartes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kcpartes>div{background:var(--surface);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.kcal.sacard .kcpartes>div{background:var(--surface-2)}
+.kcpartes small{color:var(--muted);font-size:11.5px}
+.kcpartes b{font-size:20px}
+.kcpartes b span{font-size:11px;color:var(--muted);font-weight:600;margin-left:3px}
+.kcnota{color:var(--muted);font-size:12.5px;line-height:1.45;margin:0}
 .rel{display:flex;flex-direction:column;gap:10px}
 .rel .othhead{display:flex;justify-content:space-between;align-items:center}
 .relp{color:var(--muted);margin:0;font-size:14px;line-height:1.45}
@@ -3427,6 +3441,7 @@ function renderHome(){
       <div class="othhead"><h3>Trocar o treino de hoje</h3></div>
       <div class="othrow">${cards.map((c,n)=>`<button class="othcard" ${c.act}>${thumb(c.ex,n)}<span class="othtxt"><small>${esc(c.sub)}</small><b>${esc(c.t)}</b><small>${c.n} exercícios</small></span></button>`).join("")}</div>
     </section>`:""}
+    ${kcalCard()}
     ${!s && relNativo() ? relogioCard() : ""}
   </div>`;
 }
@@ -3494,6 +3509,7 @@ function renderFeito(feitos){
         <button class="sec pbtn" data-act="denovo">Treinar de novo hoje</button>
       </div>
     </section>
+    ${kcalCard()}
     ${relNativo() ? relogioCard() : ""}
   </div>`;
 }
@@ -3534,6 +3550,9 @@ function saDemoSW(){ return SA_DEMO_SW || (SA_DEMO_SW = (()=>{
   const treinos=tipos.map(([tipo,cod,dur],k)=>{ const ini=h0-(2+k*3)*DIA+(k%2?7:-4.5)*36e5;
     return {id:"exemplo-"+k, tipo, tipoCodigo:cod, inicio:ini, fim:ini+dur*6e4, duracaoMin:dur, kcal:Math.round(dur*(cod===41?9.4:6.2)),
       fcMedia:cod===41?148:cod===37?152:cod===52?104:118, fcMax:cod===41?186:cod===37?171:cod===52?122:158, distanciaM:cod===37?5200:cod===52?3100:null}; });
+  // Uma caminhada de hoje cedo, medida pelo "relógio", para a prévia mostrar as calorias do dia como no iPhone.
+  { const agora=Date.now(), m0=new Date(); m0.setHours(0,0,0,0); const ini=Math.max(m0.getTime()+5*6e4, agora-150*6e4), dur=Math.min(40, Math.floor((agora-ini)/6e4)-5);
+    if(dur>=10) treinos.unshift({id:"exemplo-hoje", tipo:"Caminhada", tipoCodigo:52, inicio:ini, fim:ini+dur*6e4, duracaoMin:dur, kcal:Math.round(dur*4.6), fcMedia:108, fcMax:126, distanciaM:Math.round(dur*95)}); }
   const serie=t=>{ const r=[]; for(let m=0;m<=Math.round(t.duracaoMin)+30;m++){ let b;
       if(m<t.duracaoMin) b=t.fcMedia+ond(m,.45,14)+ond(m,.13,8)-(m<6?(6-m)*7:0); else { const q=m-t.duracaoMin; b=95+(t.fcMax-30-95)*Math.exp(-q/3); }
       if(m<t.duracaoMin || m%2===0) r.push({min:m, bpm:Math.round(Math.min(t.fcMax,b))}); } return r; };
@@ -3616,7 +3635,7 @@ async function relCarregar(){
     }
     REL.dados={treinos:t.treinos||[], dias:d.dias||[], fc, rota};
   }catch(e){ REL.erro=(e&&e.message)||String(e); }
-  REL.carregando=false; relPaint();
+  REL.carregando=false; relPaint(); kcPaint();
   try{ wgEnviar(); }catch(e){}
 }
 async function relConectar(){
@@ -3632,6 +3651,104 @@ document.addEventListener("click", e=>{
   if(b.dataset.rel==="conectar") relConectar();
   else if(b.dataset.rel==="atualizar"){ REL.erro=""; relCarregar(); }
 });
+
+// ---------- Calorias de hoje (tela Hoje e Saúde › Prontidão) ----------
+// Total do dia até agora = em movimento (energia ativa) + em repouso (metabolismo basal), como o app Saúde soma.
+// De onde vem cada parte, da fonte mais confiável para a menos:
+// 1. Apple Watch, dia inteiro: SaudeWatch.energiaDia({dia:"AAAA-MM-DD"}) → {ativa, basal} em kcal, somas de hoje do
+//    HealthKit (activeEnergyBurned e basalEnergyBurned). O app do iPhone ainda precisa ganhar esse método no Xcode;
+//    enquanto não tiver, a chamada falha e o app usa o passo 2.
+// 2. Movimento: calorias de cada treino de hoje medidas pelo relógio + estimativa dos treinos do app que o relógio não gravou.
+// 3. Sem relógio: estimativa dos treinos do app pelo peso e pelo tempo (musculação ≈ 5 MET; conta só o que passa do repouso).
+// Repouso estimado: metabolismo basal da bioimpedância > massa magra (Katch-McArdle) > 22 kcal por kg > 75 kg, proporcional à hora do dia.
+var KC = {dia:"", nat:null, at:0, busy:false};
+const KC_MET = 5, KC_PESO_PADRAO = 75;
+const KC_FORCA = [11, 20, 50, 59, 63, 73];   // códigos do HealthKit: cross training, força funcional, musculação, core, HIIT e cardio misto
+async function kcNativo(){
+  const hoje = todayStr();
+  if(KC.dia!==hoje){ KC.dia=hoje; KC.nat=null; KC.at=0; }
+  if(KC.busy || !REL.on || !relNativo() || Date.now()-KC.at<5*6e4) return;
+  KC.busy=true; KC.at=Date.now();
+  try{
+    const sw=relSW(); if(!sw || typeof sw.energiaDia!=="function") throw 0;
+    const r=await sw.energiaDia({dia:hoje});
+    KC.nat = r && r.ativa!=null && !isNaN(r.ativa) ? {ativa:+r.ativa, basal:r.basal!=null&&!isNaN(r.basal)?+r.basal:null} : null;
+  }catch(e){ KC.nat=null; }
+  KC.busy=false; kcPaint();
+}
+function kcBio(){ const b=(state.bio||[]).slice().sort((x,y)=>String(x.data).localeCompare(String(y.data))); return b[b.length-1]||null; }
+function kcPeso(){
+  const b=kcBio(), C=SA.corpo||{};
+  if(b && b.peso) return {kg:+b.peso, txt:`seu peso de ${saFmt(b.peso,1)} kg`};
+  if(C.peso && C.peso.valor) return {kg:+C.peso.valor, txt:`seu peso de ${saFmt(C.peso.valor,1)} kg`};
+  return {kg:KC_PESO_PADRAO, txt:`${KC_PESO_PADRAO} kg (o app ainda não sabe seu peso)`, padrao:true};
+}
+function kcBasalDia(){
+  const b=kcBio(), C=SA.corpo||{};
+  if(b && b.tmb) return {kcal:+b.tmb, txt:"pelo metabolismo basal da sua bioimpedância"};
+  const magra = (b && b.magra_kg) || (C.magraKg && C.magraKg.valor);
+  if(magra) return {kcal:370+21.6*magra, txt:"pela sua massa magra"};
+  const p=kcPeso(); return {kcal:22*p.kg, txt:`por ${p.txt}`, padrao:p.padrao};
+}
+function kcTreinosRelogio(){
+  const lista = SA.at ? SA.treinos : (REL.dados && REL.dados.treinos) || [];
+  const hoje=todayStr(); return REL.on ? lista.filter(t=>t && saDia(t.inicio)===hoje) : [];
+}
+function kcTreinosApp(){
+  // Treinos feitos no app hoje (e o que está aberto agora), com início e fim aproximados.
+  const hoje=todayStr(), out=[];
+  for(const h of state.history||[]){
+    if(!h || !h.date || dayKey(h.date)!==hoje) continue;
+    const series=(h.entries||[]).reduce((a,e)=>a+(e.sets||[]).length,0);
+    const min = +h.dur>0 ? +h.dur : Math.max(1, Math.round(series*2.5)), t=new Date(h.date).getTime();
+    out.push({min, ini:t-min*6e4, fim:t+min*6e4});
+  }
+  const s=state.session;
+  if(s && s.started && dayKey(s.started)===hoje && sessTemSerie(s)){
+    const ini=new Date(s.started).getTime(), min=Math.max(1, Math.min(300, Math.round((Date.now()-ini)/6e4)));
+    out.push({min, ini, fim:Date.now(), aberto:true});
+  }
+  return out;
+}
+function kcCalc(){
+  const agora=new Date(), m0=new Date(agora); m0.setHours(0,0,0,0);
+  const frac=Math.min(1, (agora-m0)/864e5);
+  const basalDia=kcBasalDia(), peso=kcPeso();
+  if(KC.nat && KC.dia===todayStr()){
+    const basal = KC.nat.basal!=null ? KC.nat.basal : basalDia.kcal*frac;
+    return {total:KC.nat.ativa+basal, ativa:KC.nat.ativa, basal, fonte:"relogio",
+      nota: KC.nat.basal!=null ? "Medido pelo Apple Watch: tudo o que você se mexeu hoje, mais o gasto em repouso." : `Movimento medido pelo Apple Watch. Repouso estimado ${basalDia.txt}.`};
+  }
+  const rel=kcTreinosRelogio().filter(t=>t.kcal!=null && !isNaN(t.kcal)), app=kcTreinosApp();
+  // Treino do app que o relógio também gravou (força na mesma hora) não conta duas vezes.
+  const forcaRel=rel.filter(t=>KC_FORCA.includes(t.tipoCodigo));
+  const soApp=app.filter(a=>!forcaRel.some(t=>t.inicio<a.fim+15*6e4 && t.fim>a.ini-15*6e4));
+  const kRel=rel.reduce((a,t)=>a+(+t.kcal),0);
+  const minApp=soApp.reduce((a,x)=>a+x.min,0), kApp=(KC_MET-1)*3.5*peso.kg/200*minApp;
+  const ativa=kRel+kApp, basal=basalDia.kcal*frac;
+  const partes=[];
+  if(rel.length) partes.push(`${saFmt(kRel)} kcal ${rel.length>1?`dos ${rel.length} treinos medidos`:"do treino medido"} pelo Apple Watch`);
+  if(minApp) partes.push(`${saFmt(kApp)} kcal estimadas ${soApp.some(x=>x.aberto)?"do treino em andamento":"do treino no app"} (${minApp} min, por ${peso.txt})`);
+  let nota = partes.length ? `Movimento: ${partes.join(" + ")}.` : "Nenhum treino hoje ainda.";
+  nota += ` Repouso estimado ${basalDia.txt}.`;
+  if(REL.on && relNativo()) nota += " Passos fora dos treinos ainda não entram.";
+  else nota += " Com o Apple Watch conectado, o número fica medido.";
+  return {total:ativa+basal, ativa, basal, fonte:rel.length?"misto":"estimado", nota};
+}
+function kcalHtml(){
+  const c=kcCalc();
+  const pill = c.fonte==="relogio" ? `<span class="kcpill ok">Apple Watch</span>` : c.fonte==="misto" ? `<span class="kcpill">Relógio + estimativa</span>` : `<span class="kcpill">Estimativa</span>`;
+  return `<div class="othhead"><h3>Calorias de hoje${SA_DEMO&&REL.on?` <small class="note">· exemplo</small>`:""}</h3>${pill}</div>
+    <div class="kcbig"><b>${c.fonte==="relogio"?"":"≈ "}${saFmt(c.total)}</b><span>kcal até agora</span></div>
+    <div class="kcpartes"><div><small>Em movimento</small><b>${saFmt(c.ativa)}<span>kcal</span></b></div><div><small>Em repouso</small><b>${saFmt(c.basal)}<span>kcal</span></b></div></div>
+    <p class="kcnota">${esc(c.nota)}</p>`;
+}
+function kcalCard(cls){
+  setTimeout(kcNativo, 0);
+  return `<section class="kcal ${cls||""}" data-kcal>${kcalHtml()}</section>`;
+}
+function kcPaint(){ document.querySelectorAll("[data-kcal]").forEach(el=>{ el.innerHTML=kcalHtml(); }); }
+setInterval(()=>{ if(document.visibilityState==="visible" && document.querySelector("[data-kcal]")) kcPaint(); }, 6e4);
 
 // ---------- Tela "Apple Watch": Prontidão, Treinos (com mapa de calor do futebol), Corpo e Recuperação ----------
 // Tudo é calculado no próprio iPhone a partir do app Saúde. Só a bioimpedância (state.bio) vai para a conta.
@@ -3655,7 +3772,7 @@ async function saCarregar(){
     const [d,t,c] = await Promise.all([sw.resumoDias({dias:60}), sw.treinos({dias:120,limite:80}), sw.corpo().catch(()=>null)]);
     SA.dias = d.dias||[]; SA.treinos = t.treinos||[]; SA.corpo = c; SA.at = Date.now();
   }catch(e){ SA.erro = (e&&e.message)||String(e); }
-  SA.carregando=false; saPaint();
+  SA.carregando=false; saPaint(); kcPaint();
   if(ui.saTab==="treinos") saPrepTreinos();
 }
 
@@ -3706,7 +3823,7 @@ function saHoje(){
   const b=saBase(), p=saProntidao(b);
   const nivel = p==null?null:p>=75?["ok","Pronto para treinar forte"]:p>=55?["warn","Treino moderado"]:["warn","Dia de pegar leve"];
   const u = SA.treinos[0];
-  return `<div class="sacard sahero">
+  return `${kcalCard("sacard")}<div class="sacard sahero">
       <h3 class="sah3">Prontidão de hoje</h3>
       <div class="saringbox">${saAnel(p||0)}<div class="saringtxt"><b>${p==null?"–":p}</b><small>de 100</small></div></div>
       ${nivel?`<span class="sapill ${nivel[0]}">${nivel[1]}</span>`:""}
