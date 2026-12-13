@@ -3751,7 +3751,7 @@ function kcalCard(cls){
   setTimeout(kcNativo, 0);
   return `<section class="kcal ${cls||""}" data-kcal>${kcalHtml()}</section>`;
 }
-function kcPaint(){ document.querySelectorAll("[data-kcal]").forEach(el=>{ el.innerHTML=kcalHtml(); }); }
+function kcPaint(){ const els=document.querySelectorAll("[data-kcal]"); els.forEach(el=>{ el.innerHTML=kcalHtml(); }); if(els.length) kcNativo(); }
 setInterval(()=>{ if(document.visibilityState==="visible" && document.querySelector("[data-kcal]")) kcPaint(); }, 6e4);
 
 // ---------- Tela "Apple Watch": Prontidão, Treinos (com mapa de calor do futebol), Corpo e Recuperação ----------
