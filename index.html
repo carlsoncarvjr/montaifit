@@ -3473,7 +3473,7 @@ function variacaoCapa(lista, grupo){
   if(lista.length < 2) return lista[0];
   const d = new Date(), chave = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}-${grupo}`;
   let h = 0; for(const c of chave) h = (h*31 + c.charCodeAt(0)) >>> 0;
-  return lista[(h ^ (h >>> 7)) % lista.length];
+  return lista[((h ^ (h >>> 7)) >>> 0) % lista.length] || lista[0];   // >>> 0: sem isso o índice saía negativo em alguns dias e a tela Hoje quebrava
 }
 function capaHero(itens){
   const grupo = state.cfg.level==="ini" ? "iniciante" : grupoCapa(itens);
